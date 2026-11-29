@@ -1,0 +1,57 @@
+{
+  "title": "今週の新着AIツール4選：情報収集から文章作成まで",
+  "slug": "weekly-ai-tools-20261129",
+  "excerpt": "今週は情報収集や予定管理を担うMuse、複数の資料を読み込めるGemini 4 Neonなどを紹介。記事作成や外部ツール連携の話題も、コードを書かない人向けに読み解きます。",
+  "tools": [
+    "Muse",
+    "Gemini 4",
+    "Claude Code の記事作成",
+    "MCP の Skills over MCP"
+  ],
+  "warnings": [],
+  "similarity": {
+    "ratio": 0.035,
+    "longest": 29,
+    "ok": true
+  },
+  "clarity": {
+    "words": [
+      "MCP",
+      "スキル",
+      "AIエージェント"
+    ],
+    "sentences": [
+      "スペースではブラウザで使うツールや動的ページを作り、リンクで共有することもできます。",
+      "Gemini 4の4モデルのうち、CarbonとHydrogenの中間に位置づけられています。",
+      "Skills over MCPは、AIエージェントがMCP経由で外部ツールのスキルを取得できる機能で、パブリックベータとして提供されています。",
+      "従来はスキルを実行環境に用意する方法がありましたが、必要なときに外部から読み込めるようになります。",
+      "ツール側が用意した最新のスキルを取得でき、AIが扱う文脈も効率的に使えます。"
+    ]
+  },
+  "sources": [
+    {
+      "title": "MetaのAIエージェント Museを1ヶ月使い倒してわかったこと | kinoko dev",
+      "url": "https://dev.sin5d.com/meta-muse-usage"
+    },
+    {
+      "title": "Gemini 4のCarbon・Argon・Neon・Hydrogen、結局どれを使う？使い分けを1枚の表にした",
+      "url": "https://qiita.com/N-Kyo/items/6156bc251e826cdbf92d?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items"
+    },
+    {
+      "title": "手書きをやめた途端、ブログが全部AI臭くなったあなたへ！ マシにする方法教えます",
+      "url": "https://qiita.com/minorun365/items/faa50b7662b86e1df29c?utm_campaign=popular_items&utm_medium=feed&utm_source=popular_items"
+    },
+    {
+      "title": "MCPに新機能「Skills over MCP」登場。ツールとの接続だけでなく使い方のスキルもMCP経由で提供",
+      "url": "https://www.publickey1.jp/blog/26/mcpskills_over_mcpmcp.html"
+    }
+  ],
+  "affiliates": [],
+  "wordpress": {
+    "id": 118,
+    "link": "https://nocode-ai.net/weekly-ai-tools-20261129/",
+    "edit_url": "https://nocode-ai.net/wp-admin/post.php?post=118&action=edit"
+  },
+  "published": true,
+  "created_at": "2026-11-29T12:35:04+09:00"
+}

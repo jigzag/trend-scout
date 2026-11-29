@@ -1,0 +1,22 @@
+<p class="pr-note">※本記事にはプロモーション（広告）が含まれる場合があります。</p>
+<p>こんにちは、zagです。今週は、AIが質問に答えるだけでなく、情報を集めたり、資料をまたいで扱ったりする話題が集まりました。</p><p>後半には開発者向けの話もありますが、文章作りやAIの使い勝手にどうつながるのか、身近なところから見ていきます。</p>
+<div class="easy-box memo-box common-icon-box block-box"><p><strong>ざっくり言うと</strong></p><ul><li>Muse：情報を集めたり、予定やタスクを管理したりするAI。</li><li>Gemini 4 Neon：WordやExcelなど、いろいろな資料を読み込めるAI。</li><li>Claude Code の記事作成：文章のルールをAIに伝えて、下書きを作る工夫。</li><li>Skills over MCP（MCPはAIと外部ツールをつなぐ仕組み）：AIが外部ツールの使い方を必要に応じて受け取る仕組み。</li></ul></div>
+<h2>1. Muse：情報収集から予定管理まで担うAI</h2>
+<p>Museは、2026年9月に提供が始まったMetaのAIアシスタントです。会話を基にWebやInstagram、Threadsから情報を集めるフィードに加え、カレンダーやタスク管理、リマインドにも対応します。</p><p>自分が面白いと思うのは、質問した瞬間だけ働くチャットから、関心ごとを追いかける情報係に近づいているところです。たとえば制作の参考情報を集めながら、締め切りの管理も同じ場所で扱えるイメージです。スペースでは、ブラウザで使うツールや内容が変わるページを作り、リンクで共有することもできます。</p><p>料金は無料のFree、月額$20のPower、月額$100のMaximumで、週間利用量はプランごとに異なります。日本での提供状況や日本語対応は確認できていません。</p>
+<ul><li><strong>向いている人：</strong>情報収集と予定管理をまとめて進めたい人。</li><li><strong>料金：</strong>Freeは無料、Powerは月額$20、Maximumは月額$100</li></ul>
+<p class="official-link">公式サイト：<a href="https://www.usecarly.com/" target="_blank" rel="noopener">usecarly.com</a></p><p class="official-link">くわしい紹介記事：<a href="https://nocode-ai.net/meta-muse-side-chat-memory/" target="_blank" rel="noopener">nocode-ai.net/meta-muse-side-chat-memory</a></p>
+<h2>2. Gemini 4 Neon：複数形式の資料を読めるAI</h2>
+<p>Gemini 4 Neonは、PDFやテキストに加え、Word、Excel、PowerPointのファイルを入力できるモデルです。</p><p>企画書、表、スライドのように形式が違う資料も、同じAIに渡せるのが面白いところです。自分は、資料ごとに扱う場所を分けず、まとめて内容を整理したい場面で可能性を感じます。複数ファイルにまたがるデバッグや修正にも対応しています。</p><p>NeonはGoogle CloudのGemini Enterprise Agent Platformで一般提供されています。無料枠はなく、有料APIまたはGoogle AI Pro／Ultraの契約が必要です。APIの通常料金は100万トークン当たり入力$3、出力$15です。</p>
+<ul><li><strong>向いている人：</strong>形式の違う資料をAIでまとめて扱いたい人。</li><li><strong>料金：</strong>無料枠なし。API通常料金は100万トークン当たり入力$3、出力$15</li></ul>
+<p class="official-link">公式サイト：<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon" target="_blank" rel="noopener">docs.cloud.google.com/gemini-enterprise-agent-pl…</a></p>
+<h2>3. Claude Code の記事作成：執筆ルールを蓄積</h2>
+<p>Claude CodeとOpus 5.5を使った記事作成では、AIに記事案や構成案を出させ、人が選んで話の筋を確認しています。下書きへの文体のフィードバックを執筆ルールに追記し、次の記事にも反映させる方法です。</p><p>ここで自分がいいと思ったのは、毎回ゼロから「もっと自分らしく」と頼むのではなく、直した理由を次に残す発想です。文章の長さにも上限と下限を設け、修正が極端になりすぎないようにしています。</p><p>ただし、この方法そのものはコーディング用AIのClaude Codeと作業手順の設定を使います。コードを書かない人にはそのままの導入より、普段のAIとの文章作りでも修正方針を言葉にしておく、という考え方が参考になりそうです。</p>
+<ul><li><strong>向いている人：</strong>AIへの文章の指示を次の下書きにも生かしたい人。</li></ul>
+<p class="official-link">公式サイト：<a href="https://gmg.cloudcircus.jp/" target="_blank" rel="noopener">gmg.cloudcircus.jp</a></p>
+<h2>4. Skills over MCP：AIがツールの使い方を取得</h2>
+<p>Skills over MCPは、自分で作業を進めるAIが、MCPを通じて外部ツールの使い方を取得できる機能です。一般向けに試験提供されています。これまでは作業手順をあらかじめ用意する方法がありましたが、必要なときに外部から読み込めるようになります。</p><p>たとえるなら、道具の説明書をすべて机に広げておく代わりに、必要になった説明書を取り寄せるイメージです。ツール側が用意した最新の使い方を取得でき、AIが一度に扱える情報も効率よく使えます。</p><p>外部ツールとの連携を支える仕組みに関する、開発者向けの話題です。ClaudeとClaude CodeのPro・Max・Ultraプランでは標準で有効になります。今後、AIに外部ツールを任せる際の使い勝手がどのように変わるのか、自分は注目しています。</p>
+<ul><li><strong>向いている人：</strong>AIと外部ツールの連携の仕組みを知りたい人。</li></ul>
+<p class="official-link">公式サイト：<a href="https://modelcontextprotocol.io/extensions/skills/overview" target="_blank" rel="noopener">modelcontextprotocol.io/extensions/skills/overview</a></p>
+<h2>まとめ</h2>
+<p>情報収集や予定管理を楽にしたい人はMuse、手元の資料をAIに渡したい人はGemini 4 Neonから見るとよさそうです。</p><p>自分は、AIが答えを返すだけでなく、情報や道具を扱う範囲を広げているのが今週の面白さだと思います。記事作成の工夫は普段の文章作りにも生かせそうですし、外部ツール連携の進化も引き続き注目したいです。</p>
+<h2>参考にした情報</h2><ul><li><a href="https://dev.sin5d.com/meta-muse-usage" target="_blank" rel="noopener">MetaのAIエージェント Museを1ヶ月使い倒してわかったこと | kinoko dev</a></li><li><a href="https://qiita.com/N-Kyo/items/6156bc251e826cdbf92d?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">Gemini 4のCarbon・Argon・Neon・Hydrogen、結局どれを使う？使い分けを1枚の表にした</a></li><li><a href="https://qiita.com/minorun365/items/faa50b7662b86e1df29c?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="noopener">手書きをやめた途端、ブログが全部AI臭くなったあなたへ！ マシにする方法教えます</a></li><li><a href="https://www.publickey1.jp/blog/26/mcpskills_over_mcpmcp.html" target="_blank" rel="noopener">MCPに新機能「Skills over MCP」登場。ツールとの接続だけでなく使い方のスキルもMCP経由で提供</a></li></ul>
