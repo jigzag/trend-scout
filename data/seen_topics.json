@@ -1,19 +1,4 @@
 {
- "n8nchatui": "2026-10-27",
- "kiwiassistant": "2026-10-27",
- "loquidictation": "2026-10-27",
- "spacesheep": "2026-10-28",
- "nuviofinancialadmin": "2026-10-28",
- "offgridai": "2026-10-28",
- "tulu": "2026-10-29",
- "appstorescreenshots": "2026-10-29",
- "clairic": "2026-10-29",
- "pfpdf": "2026-10-29",
- "survivalllm": "2026-10-29",
- "gemini4carbon": "2026-10-29",
- "geminidocs": "2026-10-30",
- "iftttai": "2026-10-30",
- "scape": "2026-10-30",
  "gemini文書スライド編集": "2026-10-31",
  "geminiドキュメント編集": "2026-10-31",
  "gemininotebook教科書": "2026-10-31",
@@ -46,5 +31,8 @@
  "ブログai臭さ対策コンテンツ制作向け": "2026-11-23",
  "metamuselongtermuse": "2026-11-26",
  "gemini4neon": "2026-11-26",
- "mcpskills": "2026-11-26"
+ "mcpskills": "2026-11-26",
+ "aiで提案書作成": "2026-11-30",
+ "voicecursor": "2026-11-30",
+ "contentinforagents": "2026-11-30"
 }

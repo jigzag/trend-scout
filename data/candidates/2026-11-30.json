@@ -1,0 +1,104 @@
+[
+  {
+    "relevance": 9,
+    "usecase": 9,
+    "novelty": 8,
+    "monetizable": 7,
+    "buzz": 9.3,
+    "topic": "AIで提案書作成",
+    "total": 86,
+    "detail": {
+      "id": 0,
+      "summary": "AIに口頭や簡単な指示を与えるだけで、提案書や報告書の中身からスライドまで一気に作ってしまう、いまどきの“資料作成の作法”を紹介する記事。",
+      "why": "記事を読む読者（非エンジニアの個人）が、資料作成の“何が変わったか”と今日から使える具体的な手順を知れるため。",
+      "usecase": "営業提案や社内報告で、元データや口頭での説明だけを用意すれば、AIに要点抽出→ストーリー化→スライド化まで任せて短時間で完成させられる。上司への壁打ちやチェックだけで済むケースが増える。",
+      "angle": "口頭と少量の資料で提案書をAIで一気に作る現場手順",
+      "products": [
+        "ChatGPT / GPT-4o",
+        "Claude (Anthropic)",
+        "Gamma",
+        "Canva（AI機能）",
+        "Google スライド（自動要約プラグイン）",
+        "Beautiful.ai"
+      ]
+    },
+    "item": {
+      "source": "はてブ",
+      "title": "1枚も自分で書かずAIで提案書を作る方法｜田中 亨",
+      "url": "https://note.com/leal_impala1812/n/nacc7c05362a2",
+      "summary": "今どきの資料の作り方AIの発展によって、提案書や報告書を書く際にアナリストやコンサルタントといったスタッフ層がついに全く不要になってしまった。必要なのは、自分と同格以上のパートナーか、壁打ちに付き合ってくれるマネージャーだけだ。 やっていることは単純で、資料の中身をAIに全部喋って、そのままスライドに...",
+      "signal": 111,
+      "signal_label": "111users",
+      "extra": {
+        "buzz": 9.3
+      }
+    }
+  },
+  {
+    "relevance": 8,
+    "usecase": 8,
+    "novelty": 7,
+    "monetizable": 5,
+    "buzz": 10.0,
+    "topic": "Voice Cursor",
+    "total": 79,
+    "detail": {
+      "id": 1,
+      "summary": "Voice Cursorは“声でパソコン操作（カーソルやクリック）を行う”ツール。音声でアプリ操作やテキスト選択ができ、ハンズフリー作業を実現するプロダクト。",
+      "why": "キーボード入力やマウス操作を減らしたい非エンジニア層にとって、制作・資料作成・SNS発信のワークフローを劇的に変える可能性があるため。",
+      "usecase": "資料作成中に両手が塞がっているときや、長文を声で編集したいときに、音声で選択・コピー・貼り付け・スクロールを行える。画面収録やデモ動画作成でもナレーションと操作を同時に進められる。",
+      "angle": "手を使わずパソコン操作を進める――声で作業効率を上げる新ワークフロー",
+      "products": [
+        "Voice Cursor",
+        "Apple Voice Control",
+        "Windows 音声認識",
+        "Dragon NaturallySpeaking"
+      ]
+    },
+    "item": {
+      "source": "ProductHunt",
+      "title": "Voice Cursor",
+      "url": "https://www.producthunt.com/products/voice-cursor",
+      "summary": "Speak to your computer. It handles the rest Discussion | Link",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 10.0
+      }
+    }
+  },
+  {
+    "relevance": 8,
+    "usecase": 8,
+    "novelty": 7,
+    "monetizable": 6,
+    "buzz": 9.0,
+    "topic": "ContentIn for Agents",
+    "total": 77,
+    "detail": {
+      "id": 2,
+      "summary": "ContentIn for Agentsは、ChatGPTやClaudeなどで生成した文章を自動でLinkedIn投稿としてスケジューリングできるツールで、ノーコードでSNS投稿の自動化を行えるサービス。",
+      "why": "個人で情報発信を継続したい人向けに、AIで文章を作って公開までつなげる“作業の最後の一歩”を簡単にする価値があるため。",
+      "usecase": "朝にAIにその週のトピックを生成させ、ContentIn経由でLinkedInに分割・スケジュール投稿して、毎日の発信を手間なく回す。複数案を作り比較して反応の良い投稿を見つける運用も可能。",
+      "angle": "AIで作った文章を自動で投稿する仕組みで発信を毎日続ける方法",
+      "products": [
+        "ContentIn for Agents",
+        "Buffer",
+        "Hootsuite",
+        "Zapier",
+        "Make (Integromat)"
+      ]
+    },
+    "item": {
+      "source": "ProductHunt",
+      "title": "ContentIn for Agents",
+      "url": "https://www.producthunt.com/products/contentin",
+      "summary": "Schedule LinkedIn posts from Claude or ChatGPT, free Discussion | Link",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 9.0
+      }
+    }
+  }
+]
