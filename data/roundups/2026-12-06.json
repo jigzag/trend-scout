@@ -1,0 +1,60 @@
+{
+  "title": "今週の新着AIツール5選：提案書作成から音声操作、動画編集まで",
+  "slug": "weekly-ai-tools-20261206",
+  "excerpt": "Claudeで提案書を作る方法から、声で文章やアプリを操作するVoice Cursor、動画編集を任せるDark Studioまで。今週気になるAIツール5件を紹介します。",
+  "tools": [
+    "Claude の資料作成",
+    "Voice Cursor",
+    "Dark Studio",
+    "ContentIn for Agents",
+    "Muse"
+  ],
+  "warnings": [],
+  "similarity": {
+    "ratio": 0.011,
+    "longest": 19,
+    "ok": true
+  },
+  "clarity": {
+    "words": [
+      "サーバー",
+      "SSHの公開鍵",
+      "ターミナル"
+    ],
+    "sentences": [
+      "保存した情報を入力欄に反映でき、スペルの修正内容も学習します。",
+      "Action Modeでは、声の指示から手順を組み立て、連携したアプリで実行し、結果を表示します。",
+      "全プランで同じAIエージェントを使えます。"
+    ]
+  },
+  "sources": [
+    {
+      "title": "1枚も自分で書かずAIで提案書を作る方法｜田中 亨",
+      "url": "https://note.com/leal_impala1812/n/nacc7c05362a2"
+    },
+    {
+      "title": "Voice Cursor",
+      "url": "https://www.producthunt.com/products/voice-cursor"
+    },
+    {
+      "title": "Dark Studio",
+      "url": "https://www.producthunt.com/products/dark-studio"
+    },
+    {
+      "title": "ContentIn for Agents",
+      "url": "https://www.producthunt.com/products/contentin"
+    },
+    {
+      "title": "放置サイトはMuseにまかせよう - ぼくはまちちゃん！",
+      "url": "https://blog.hamachiya.jp/entry/muse"
+    }
+  ],
+  "affiliates": [],
+  "wordpress": {
+    "id": 128,
+    "link": "https://nocode-ai.net/weekly-ai-tools-20261206/",
+    "edit_url": "https://nocode-ai.net/wp-admin/post.php?post=128&action=edit"
+  },
+  "published": true,
+  "created_at": "2026-12-06T12:46:03+09:00"
+}
