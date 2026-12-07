@@ -1,0 +1,56 @@
+<p class="pr-note">※本記事にはプロモーション（広告）が含まれる場合があります。</p>
+<p>こんにちは、zagです。AIと長くやり取りしていると、文章を作る段階から、厳しくチェックする段階へと仕事を切り替えたくなることがあります。</p>
+<p>Googleが公開したのは、会話の流れを引き継ぎながら、AIに守らせる優先度の高いルールを途中から変える仕組みです。開発者向けの機能ですが、AIサービスの作り方に関わる面白い変化だと思います。</p>
+
+<div class="easy-box memo-box common-icon-box block-box">
+<p><strong>ざっくり言うと</strong></p>
+<ul>
+<li>会話を続けながら、AIへの仕事の指示書にルールを書き足せる</li>
+<li>前の会話を再利用しつつ、通常の発言より優先される指示を追加できる</li>
+<li>サービスを作る開発者向けの機能で、指示変更自体の追加料金はない</li>
+</ul>
+</div>
+<p class="official-link">公式サイト：<a href="https://aistudio.google.com/docs/mid-conversation-instructions" target="_blank" rel="noopener">aistudio.google.com/docs/mid-conversation-instru…</a></p>
+<figure class="wp-block-image size-large page-shot"><img src="https://nocode-ai.net/wp-content/uploads/2026/12/gemini-mid-conversation-instructions-site.jpg" alt="aistudio.google.com の画面"/><figcaption>出典：公式サイト（aistudio.google.com）</figcaption></figure>
+
+<h2>会話の途中から、優先度の高い指示を足せる</h2>
+
+<p>Googleは2026年12月3日、Gemini APIで会話の途中にシステム指示（AIに与える優先度の高いルール）や、AIが呼び出せる関数ツールを変更する機能をプレビュー公開しました。</p>
+<p>その指示は、AIに渡す仕事のルールのようなものです。新しい機能では、会話の途中に追加する指示も、最初に設定したその指示と同じ優先度を持ちます。</p>
+<p>普段のチャットでも「次は校正してください」と頼むことはできます。今回は、サービスを提供する側が会話の途中で、ユーザーの発言よりも優先するルールを追加できるようになった点が違います。</p>
+
+<h2>会話の再利用とルール変更を両立する</h2>
+<figure class="wp-block-image size-large"><img src="https://nocode-ai.net/wp-content/uploads/2026/12/gemini-mid-conversation-instructions-body.jpg" alt="Geminiの会話中にルールを変更？ AIとの対話が変わる一歩"/><figcaption>イメージ画像（AI生成）</figcaption></figure>
+
+<p>この仕組みの鍵になるのが、プロンプトキャッシュ（会話の履歴を一時保存して再利用する仕組み）です。それまでの会話を再利用し、履歴を最初から処理し直す手間を減らす仕組みで、作業途中の下書きを取っておくようなものです。</p>
+<p>従来、途中でルールを変えるには、次のような選択がありました。</p>
+<ul>
+<li>ユーザーメッセージに指示を足す：キャッシュは維持できるが、その指示より優先度が低く、ユーザーも同じような指示をまねられる</li>
+<li>最初の指示やツールを書き換える：キャッシュが無効になり、会話履歴の再処理で費用や待ち時間が増える</li>
+</ul>
+<p>新機能では、最初の指示とツール一覧を変えず、会話の途中に変更を追加します。以前のやり取りを保存済みデータ（キャッシュ済みトークン）として扱える場合があり、その分だけ長いやり取りを最初から処理し直す手間を減らせます。</p>
+<p>ただし、自動的に保存された会話データがどれだけの間保たれるかは保証されません。</p>
+
+<h2>指示は積み重なり、使える道具も変えられる</h2>
+
+<p>途中で追加した指示は履歴に残り、矛盾しないものは併存します。食い違う指示がある場合は、新しいものが優先されます。</p>
+<p>古い指示は消せないため、ルールを元に戻したいときは、どの点を変更するかと、どの以前の指示を無視するかをはっきり示すことが勧められます。</p>
+<p>AIが呼び出せる関数ツールも、会話の途中で追加・削除できます。対象はカスタム関数ツールで、MCPサーバーツールやGoogle検索などの組み込みツールは対象外です。</p>
+<p>指示やツールの変更はAIの振る舞いを誘導するもので、アクセス制御の代わりにはなりません。関数の呼び出しはバックエンドで認可する必要があり、信頼できない外部コンテンツやユーザーの入力をその指示に入れないことも勧められています。</p>
+
+<h2>使える場所はAPI、指示変更の別料金はなし</h2>
+
+<p>公開プレビューは、Gemini APIのv1beta版Interactions APIと、対応するGemini 4モデル向けです。Geminiアプリに操作ボタンが増える話ではなく、サービスを作る側が利用する仕組みです。</p>
+<p>指示を追加するだけで別料金は発生しません。追加した指示に対しては通常の入力料金がかかり、それ以前の会話は保存済みの会話データとして料金が扱われることがあります。</p>
+<p>プレビュー段階のため、一般提供までに仕様が変わる可能性があります。Gemini Enterprise Agent Platformへの対応も今後予定されています。</p>
+<p><a href="https://aistudio.google.com/docs/mid-conversation-instructions">Googleの機能紹介</a></p>
+
+<h2>ここからは自分の意見</h2>
+
+<p>自分は、文章の作成から表現のチェックまで、仕事の段階に合わせてAIの役割を切り替えられるサービスが広がると面白いと思います。</p>
+<p>作業ごとに別の会話を開くより、同じ相談相手に仕事の進め方を変えてもらう感覚に近づきそうです。</p>
+
+<h2>まとめ</h2>
+
+<p>今回の機能は、会話の再利用を保ちながら、優先度の高い指示や関数ツールを途中で変えられるのが特徴です。自分は、会話を途切れさせずにAIの役割を切り替えるサービスにつながる変化だと考えています。</p>
+<h2>参考にした情報</h2><ul><li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">Introducing mid-conversation instructions in the Gemini API</a></li><li><a href="https://ai-tldr.dev/releases/google-gemini-api-mid-conversation-instructions" target="_blank" rel="noopener">Gemini API Mid-Conversation Instructions —… | AI/TLDR</a></li><li><a href="https://www.unite.ai/google-adds-mid-conversation-instructions-to-gemini-api-preserving-cache" target="_blank" rel="noopener">Google Adds Mid-Conversation Instructions to Gemini API, Preserving Cache – Unite.AI</a></li><li><a href="https://emergent.sh/news/gemini-api-adds-mid-conversation-instructions" target="_blank" rel="noopener">Gemini API Adds Mid-Conversation Instructions in Preview</a></li><li><a href="https://tokenkarma.app/blog/gemini-api-mid-conversation-instructions-cache-cost-2026" target="_blank" rel="noopener">Gemini API Mid-Conversation Instructions and Cache Pricing</a></li></ul>

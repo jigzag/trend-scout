@@ -1,0 +1,83 @@
+{
+  "title": "Geminiの会話中にルールを変更？ AIとの対話が変わる一歩",
+  "slug": "gemini-mid-conversation-instructions",
+  "excerpt": "GoogleがGemini APIで、会話の途中にAIへの指示や使えるツールを変更する機能を公開。会話履歴の再利用を保てる仕組みと、従来との違い、日本からの利用について紹介します。",
+  "category": "文章作成・チャットAI",
+  "tool_type": "feature",
+  "official_url": "https://aistudio.google.com/docs/mid-conversation-instructions",
+  "download_url": "",
+  "chars": 1847,
+  "image_prompts": {
+    "featured": "An illustration of a continuous conversation represented by a flowing ribbon passing through a changing set of guideposts. No text, logos, real app interfaces, or real people.",
+    "body": "An illustration of a person organizing a document at a desk while a continuous thread connects several changing task cards. No text, logos, real app interfaces, or real people."
+  },
+  "similarity": {
+    "ratio": 0.013,
+    "longest": 29,
+    "ok": true
+  },
+  "warnings": [
+    "コードを書く前提の話題で、読者（非エンジニア）に合わない可能性: Interactions APIのリクエストでsystem_inputや前のターンのIDを指定するコードを書く必要がある。",
+    "分かりにくい言葉・文が多かった（直したが、難しい話題の可能性）"
+  ],
+  "memo": "",
+  "clarity": {
+    "words": [
+      "システム指示",
+      "プロンプトキャッシュ",
+      "キャッシュ済みトークン"
+    ],
+    "sentences": [
+      "今回違うのは、サービスを作る側が、ユーザーの発言より優先されるルールを途中で追加できる点です。",
+      "以前のターンをキャッシュ済みトークンとして扱える場合もあり、長い会話の再処理を減らせます。",
+      "ただし、暗黙的なキャッシュの保持期間は保証されません。",
+      "古い指示を削除することはできないため、ルールを撤回するときは、何を変更し、以前のどの指示を無視するかを明示するよう推奨されています。",
+      "指示の変更自体に別料金はかかりません。追加した指示のトークンには通常の入力料金が適用され、それ以前の会話はキャッシュ済みトークンの料金対象になり得ます。"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+    },
+    {
+      "title": "Gemini API Mid-Conversation Instructions —… | AI/TLDR",
+      "url": "https://ai-tldr.dev/releases/google-gemini-api-mid-conversation-instructions"
+    },
+    {
+      "title": "Google Adds Mid-Conversation Instructions to Gemini API, Preserving Cache – Unite.AI",
+      "url": "https://www.unite.ai/google-adds-mid-conversation-instructions-to-gemini-api-preserving-cache"
+    },
+    {
+      "title": "Gemini API Adds Mid-Conversation Instructions in Preview",
+      "url": "https://emergent.sh/news/gemini-api-adds-mid-conversation-instructions"
+    },
+    {
+      "title": "Gemini API Mid-Conversation Instructions and Cache Pricing",
+      "url": "https://tokenkarma.app/blog/gemini-api-mid-conversation-instructions-cache-cost-2026"
+    }
+  ],
+  "candidate": {
+    "title": "Introducing mid-conversation instructions in the Gemini API",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+  },
+  "page_shot": "https://aistudio.google.com/docs/mid-conversation-instructions",
+  "affiliates": [],
+  "images": {
+    "featured": 129,
+    "media": [
+      129,
+      130,
+      131
+    ]
+  },
+  "held": true,
+  "wordpress": {
+    "id": 132,
+    "link": "https://nocode-ai.net/?p=132",
+    "edit_url": "https://nocode-ai.net/wp-admin/post.php?post=132&action=edit"
+  },
+  "published": false,
+  "model": "gpt-6.1-terra",
+  "created_at": "2026-12-07T12:21:08+09:00"
+}
