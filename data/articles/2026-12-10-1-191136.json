@@ -1,0 +1,85 @@
+{
+  "title": "Nano Banana 3で画像は「一枚絵」から編集できる素材へ",
+  "slug": "nano-banana-3-editable-layers",
+  "excerpt": "Google DeepMindのNano Banana 3は、生成画像をレイヤーに分けて部分ごとに編集できるようになりました。これまでの画像生成と何が違うのか、Google Flowでできることや日本での提供状況を紹介します。",
+  "category": "画像生成・デザイン",
+  "tool_type": "feature",
+  "official_url": "",
+  "download_url": "http://gemini.google.com/images",
+  "chars": 1693,
+  "image_prompts": {
+    "featured": "Illustrate a colorful composition separating into floating transparent sheets, with objects and background on distinct layers. No text, logos, real app interfaces, or real people.",
+    "body": "Illustrate a fictional person arranging separate visual elements for a social media graphic on a desk, with translucent layers floating above the composition. No text, logos, real app interfaces, or real people."
+  },
+  "similarity": {
+    "ratio": 0.004,
+    "longest": 14,
+    "ok": true
+  },
+  "warnings": [
+    "意見の節がない（「ここからは自分の意見」の見出しがない）",
+    "分かりにくい言葉・文が多かった（直したが、難しい話題の可能性）"
+  ],
+  "memo": "",
+  "clarity": {
+    "words": [
+      "HEXコード",
+      "SynthID",
+      "C2PA"
+    ],
+    "sentences": [
+      "透過背景の生成や、HEXコードを指定した色の調整にも対応します。",
+      "複数回の指示を重ねた編集では、人物などの被写体の一貫性も改善されています。",
+      "Nano Banana 3は最大14枚の参照画像に基づく調整や、最大8Kへのアップスケールにも対応します。",
+      "生成物にはSynthIDとC2PAの来歴メタデータが組み込まれます。",
+      "分割したレイヤーとSVGレイヤーは、Gemini APIでは画像ごとに課金されます."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+    },
+    {
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3"
+    },
+    {
+      "title": "Google's Nano Banana 3 is here and now lets you spot-edit AI images, upscale to 8K, and export SVGs via API",
+      "url": "https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api"
+    },
+    {
+      "title": "Google Flow adds Nano Banana 3, an interactive image editor, and 8 new Flow Tools · XiaoHu.AI",
+      "url": "https://xiaohu.ai/en/article/google-flow-tools-nano-banana-3"
+    },
+    {
+      "title": "Nano Banana 3 Pricing: API Rates, Layers & Plan Limits",
+      "url": "https://www.toolcolumn.com/review/nano-banana-review"
+    }
+  ],
+  "candidate": {
+    "title": "Nano Banana 3 brings precise creative control to your images",
+    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+  },
+  "page_shot": "http://gemini.google.com/images",
+  "affiliates": [
+    "ココナラ"
+  ],
+  "images": {
+    "featured": 133,
+    "media": [
+      133,
+      134,
+      135
+    ]
+  },
+  "held": false,
+  "wordpress": {
+    "id": 136,
+    "link": "https://nocode-ai.net/nano-banana-3-editable-layers/",
+    "edit_url": "https://nocode-ai.net/wp-admin/post.php?post=136&action=edit"
+  },
+  "published": true,
+  "model": "gpt-6.1-terra",
+  "created_at": "2026-12-10T19:11:39+09:00"
+}
