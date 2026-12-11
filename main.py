@@ -16,10 +16,12 @@ from pathlib import Path
 
 import yaml
 
+import notes
 from history import History, dedupe
 from notifier import build_message, send_line
+from planner import pick_note, vet
 from scorer import add_details, judge_sales, keyword_hit, pick_diverse, score_all, topic_key
-from sources import FETCHERS, fetch_rss
+from sources import FETCHERS, Item, fetch_rss
 
 BASE = Path(__file__).parent
 JST = timezone(timedelta(hours=9))
@@ -61,13 +63,34 @@ def run(dry_run: bool = False, config_path: Path = BASE / "config.yaml") -> str:
     stats = {"fetched": fetched, "new": len(items), "failed": failed}
     print(f"[filter] 新規 {len(items)}件")
 
-    # 3. 採点 → 上位の詳細
-    top = []
+    # 3. 採点（1段目：題名と要約だけ） → 材料の確認（2段目：12-12〜） → 上位の詳細
+    top_n, plan = cfg.get("top_n", 3), cfg.get("planner") or {}
+    nopt = cfg.get("note_extend") or {}
+    n_news = top_n - 1 if nopt.get("enabled") else top_n   # note の延長記事に1枠使う（見つからなければニュースで埋める）
+    top, news_pool = [], []
     if items:
         scored = score_all(items, cfg["genre"], cfg["weights"], cfg["llm"])
-        top = pick_diverse(scored, cfg.get("top_n", 3), cfg.get("min_relevance", 5), history.recent_topics(today))
-        if top:
-            top = add_details(top, cfg["genre"], cfg["llm"])
+        news_pool = pick_diverse(scored, top_n + plan.get("extra", 3), cfg.get("min_relevance", 5), history.recent_topics(today))
+        if plan.get("vet", True) and news_pool:
+            news_pool = vet(news_pool, cfg["genre"], cfg["llm"], {**cfg.get("article", {}), **plan}, top_n)
+        top = news_pool[:top_n]
+
+    # 3a. note の延長記事（12-12〜 KJ「売れてるnoteを参考にそのnoteの延長、で記事を書くか」）
+    note_cand = None
+    if nopt.get("enabled"):
+        try:
+            pool = notes.popular(nopt, today)
+            fresh = {it.url for it in history.filter_new([Item("note", n["title"], n["url"]) for n in pool], today)}
+            note_cand = pick_note([n for n in pool if n["url"] in fresh], top, cfg["genre"], cfg["llm"])
+        except Exception as e:  # noqa: BLE001  note が落ちてもニュースだけで続ける
+            stats["failed"].append("note")
+            print(f"[note] 失敗 {e}", file=sys.stderr)
+    if note_cand:
+        top = top[:n_news]
+    if top:
+        top = add_details(top, cfg["genre"], cfg["llm"])
+    if note_cand:
+        top.append(note_cand)
 
     # 3b. セール検知（別枠）
     sales = []

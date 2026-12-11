@@ -24,6 +24,16 @@ def build_message(today: date, top: list[dict], stats: dict, sales: list[dict] |
         lines.append("今日はジャンルに合う候補がありませんでした。")
     for n, r in enumerate(top, 1):
         it, d = r["item"], r.get("detail", {})
+        if r.get("kind") == "note":   # 12-12〜 note の延長記事
+            lines += [f"■{n}.【noteの延長】{it.title}", f"[note {it.signal_label}] {d.get('why', '')}".rstrip()]
+            if d.get("add"):
+                lines.append(f"足すこと: {d['add']}")
+            if r.get("news"):
+                lines.append(f"関係するニュース: {r['news']['title']}")
+            if d.get("angle"):
+                lines.append(f"タイトル案: {d['angle']}")
+            lines += [clean_url(it.url), ""]
+            continue
         src = it.source + (f" {it.signal_label}" if it.signal_label else "")
         if it.extra.get("also_on"):
             src += " / " + "・".join(it.extra["also_on"])
@@ -40,6 +50,8 @@ def build_message(today: date, top: list[dict], stats: dict, sales: list[dict] |
             lines.append(f"使い方の例: {d.get('usecase') or d['try']}")
         if d.get("angle"):
             lines.append(f"タイトル案: {d['angle']}")
+        if r.get("vet"):
+            lines.append(f"材料{r['vet'].get('material')} 読者{r['vet'].get('reader')}: {r['vet'].get('reason', '')}")
         if d.get("products"):
             lines.append("紹介候補: " + "、".join(d["products"]))
         lines += [clean_url(it.url), ""]

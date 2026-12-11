@@ -74,7 +74,7 @@ BODY = ("<p>ChatGPTに試着機能が加わりました。この記事では、�
 
 def fake_llm(prompt, cfg, max_tokens=4000, *a, **kw):
     if "事実」だけを抜き出して" in prompt:
-        assert "参考1:" in prompt and "参考2:" in prompt and "参考3:" not in prompt  # 同ドメイン・短文は除外
+        assert "参考1（" in prompt and "参考2（" in prompt and "参考3（" not in prompt  # 同ドメイン・短文は除外
         links = prompt.split("# リンク候補", 1)[1].split("# 出力")[0]
         assert "twitter.com" not in links and "itmedia.co.jp/menu" not in links   # SNS・同じサイト内は候補にしない
         assert "https://other.example/（参考記事「試着機能の解説」のサイトのトップ）" in links   # 参考記事のサイトのトップも候補
@@ -85,24 +85,33 @@ def fake_llm(prompt, cfg, max_tokens=4000, *a, **kw):
                            "official_link": num["https://tryon.example/"] if ok else 0,
                            "download_link": num["https://tryon.example/app"] if ok else 99, **fake_llm.facts_extra},
                           ensure_ascii=False)
-    if "記事の構成を作って" in prompt:
+    if "編集会議をして" in prompt:
         schema = a[0] if a else kw.get("schema")
         assert not schema or "動画生成" in schema["properties"]["category"]["enum"]   # 決めたカテゴリだけ選ばせる
-        assert writer.STRUCTURE in prompt and "導入手順" not in prompt and "persona" not in prompt   # 新ツール解説の流れ
-        return json.dumps({"title": "ChatGPTの試着機能でできること", "slug": "chatgpt-virtual-try-on",
+        assert "takeaway" in prompt and "ここからは自分の意見」は使わない" in prompt   # 意見の節は必須でない（12-12）
+        assert ("note の延長記事" in prompt) == (fake_llm.kind == "note")
+        return json.dumps({"takeaway": "服を買う前に似合うか確かめられる", "angle": "試着がチャットの中で済む",
+                           "key_facts": ["米国Plusから提供"], "skip": [], "opinion": "",
+                           "title": "ChatGPTの試着機能でできること", "slug": "chatgpt-virtual-try-on",
                            "excerpt": "説明", "category": "動画生成", "sections": []}, ensure_ascii=False)
     if "記事本文を書いて" in prompt:
         assert ("無料版は3回まで" in prompt) == fake_llm.with_memo
+        assert "# お手本" in prompt and "ラベル付きの具体例" in prompt   # exemplar.md を見せて書かせる
         return "```html\n" + BODY + "\n```"
+    if "公開前の記事を読んで" in prompt:
+        fake_llm.edited += 1
+        return json.dumps(fake_llm.editor, ensure_ascii=False)
     if "校閲者です" in prompt:
         return prompt.split("# 記事\n", 1)[1].split("\n\n# 出力")[0]
     if "プログラミングをしない読者です" in prompt:
         assert "<" not in prompt.split("# 記事\n", 1)[1].split("\n\n# 出力")[0]   # タグを外して読ませる
         return json.dumps({"words": ["Plus"], "sentences": []}, ensure_ascii=False)
-    if "分かるように直した完成版" in prompt:
-        assert "Plus" in prompt
-        fake_llm.clarified += 1
-        return prompt.split("# 記事\n", 1)[1].split("\n\n# 出力")[0]
+    if "次の段落だけを直して" in prompt:   # 12-12〜 全文ではなく、問題のある段落だけ直す
+        blocks = json.loads(prompt.split("# 段落（JSON配列）\n", 1)[1].split("\n\n# 出力")[0])
+        if "分からない言葉：Plus" in prompt:
+            assert len(blocks) == 1 and "Plus" in blocks[0]   # 言葉は初めて出た段落だけ
+            fake_llm.clarified += 1
+        return json.dumps({"blocks": blocks}, ensure_ascii=False)
     if "似すぎています" in prompt:
         blocks = json.loads(prompt.split("# 段落（JSON配列）\n", 1)[1].split("\n\n# 出力")[0])
         return json.dumps(["<p>自分の写真を使って、服や小物を身に着けたイメージを確認できます。</p>" for _ in blocks],
@@ -111,6 +120,9 @@ def fake_llm(prompt, cfg, max_tokens=4000, *a, **kw):
 fake_llm.with_memo = False
 fake_llm.facts_extra = {}
 fake_llm.clarified = 0
+fake_llm.edited = 0
+fake_llm.kind = "news"
+fake_llm.editor = {"relevant": 8, "insight": 7, "focus": 7, "readable": 8, "broken": [], "repeats": [], "comment": ""}
 OFFICIAL_PAGE = ('<html><body><img src="/hero.png">'
                  '<iframe src="https://www.youtube.com/embed/abcdefghijk"></iframe></body></html>')
 PAGE = ('<html><body><nav><a href="https://www.itmedia.co.jp/menu">メニュー</a></nav><article>'
@@ -154,15 +166,18 @@ def test_check_rules():
     ok = writer.check_rules(writer.EASY_DIV + f'</div><h2>何ができるか</h2><div class="{writer.NOTE_CLASS}"><p>使ってみた感想</p></div>'
                              '<h2>ここからは自分の意見</h2><p>触ってみたい人は登録しておくとよさそうです。</p>' + "<p>あ</p>" * 3000, "メモ")
     assert ok == []   # 「触ってみたい」は体験ではない
-    assert any("意見の節がない" in x for x in writer.check_rules(writer.EASY_DIV + "</div><h2>まとめ</h2>" + "<p>あ</p>" * 3000, ""))
+    assert not any("意見" in x for x in writer.check_rules(writer.EASY_DIV + "</div><h2>まとめ</h2>" + "<p>あ</p>" * 3000, ""))  # 12-12 必須でない
     hedgy = "<h2>料金</h2>" + "<p>上限は明らかにされていません。</p><p>詳しくは公式サイトでご確認ください。</p>" + "<p>あ</p>" * 3000
     assert any("2回" in x for x in writer.check_rules(hedgy, ""))
     calls = []
     def llm(prompt, cfg, *a, **kw):
-        calls.append(prompt); return "<p>上限は明らかにされていません。</p>" + "<p>あ</p>" * 3000
+        calls.append(prompt)
+        blocks = prompt.split("# 段落（JSON配列）\n", 1)[1]
+        assert "公式サイトでご確認" in blocks and "明らかにされていません" not in blocks   # 最初の1回は残し、2回目の段落だけ渡す
+        return json.dumps({"blocks": [""]})
     with mock.patch.object(writer, "call_llm", llm):
         fixed = writer.trim_hedges(hedgy, {})
-        assert "公式サイト" not in fixed and len(calls) == 1
+        assert "公式サイト" not in fixed and "明らかにされていません" in fixed and len(calls) == 1
         assert writer.trim_hedges(fixed, {}) == fixed and len(calls) == 1   # 1回以下なら呼ばない
     leak = writer.check_rules("<h2>料金</h2><p>事実メモによると無料です。</p>", "")
     assert any("指示の言葉" in x for x in leak)
@@ -234,6 +249,8 @@ def test_full_article(tmp=Path(tempfile.gettempdir()) / "ts_article"):
     assert art["content"].index("a8mat=COCO") > art["content"].rindex("a8mat=TEST")        # 最後に出す
     assert "アフィリンク 2件（ChatGPT、ココナラ）" in sent["text"]
     assert fake_llm.clarified >= 1 and art["clarity"]["words"] == ["Plus"]
+    assert fake_llm.edited >= 1 and art["editor"]["ok"] and "編集長 関係8" in sent["text"]
+    assert art["plan"]["takeaway"] == "服を買う前に似合うか確かめられる" and art["kind"] == "news"
     assert not any("ボツ推奨" in w for w in art["warnings"])
     print(sent["text"])
 
@@ -247,7 +264,7 @@ def test_without_tavily_and_wp(tmp=Path(tempfile.gettempdir()) / "ts_article2"):
     fake_llm.with_memo = False
     def no_search_llm(prompt, cfg, max_tokens=4000, *a, **kw):
         if "事実」だけを抜き出して" in prompt:
-            assert "参考1:" in prompt and "参考2:" not in prompt and "メニュー" not in prompt
+            assert "参考1（" in prompt and "参考2（" not in prompt and "メニュー" not in prompt
             return json.dumps({"summary": "", "facts": []})
         return fake_llm(prompt, cfg, max_tokens)
     with mock.patch.object(research.requests, "get", lambda url, **kw: Resp(text=page)), \
@@ -279,6 +296,48 @@ def test_irrelevant_source_and_coding(tmp=Path(tempfile.gettempdir()) / "ts_arti
     assert "other.example" not in art["content"]
     assert art["warnings"][0].startswith("コードを書く前提") and "JSON" in art["warnings"][0]
     assert any("参考記事が1件" in w for w in art["warnings"])
+
+
+def test_note_article_and_editor(tmp=Path(tempfile.gettempdir()) / "ts_article_note"):
+    """12-12〜 note の延長記事：人気 note を参考1に入れ、編集長チェックで不合格なら自動公開しない。"""
+    import notes
+    shutil.rmtree(tmp, ignore_errors=True)
+    (tmp / "data" / "candidates").mkdir(parents=True)
+    cand = {"kind": "note", "topic": "note-n1",
+            "note": {"title": "Meta Muse活用法6選", "url": "https://note.com/alice/n/n1", "key": "n1", "likes": 2480},
+            "news": None, "detail": {"summary": "延長", "add": "新しい事実：12月の新機能", "query": "Meta Muse new features"},
+            "item": {"source": "note", "title": "Meta Muse活用法6選", "url": "https://note.com/alice/n/n1",
+                     "summary": "", "signal": 2480, "signal_label": "スキ2480", "extra": {"kind": "note"}}}
+    (tmp / "data" / "candidates" / "2026-12-12.json").write_text(json.dumps([cand], ensure_ascii=False), encoding="utf-8")
+    os.environ.update({"TAVILY_API_KEY": "tvly-x"})
+    for k in ("WP_URL", "WP_USER", "WP_APP_PASSWORD"):
+        os.environ.pop(k, None)
+    seen = {}
+    def llm(prompt, cfg, max_tokens=4000, *a, **kw):
+        if "事実」だけを抜き出して" in prompt:
+            assert "参考1（人気note）: Meta Muse活用法6選" in prompt and "note_summary" in prompt
+            assert "12月の新機能" in prompt.split("# 話題", 1)[1].split("# 参考記事")[0]
+            return json.dumps({"summary": "", "facts": [], "note_summary": "Museの使い方6つ"}, ensure_ascii=False)
+        if "記事本文を書いて" in prompt:
+            seen["write"] = prompt
+        return fake_llm(prompt, cfg, max_tokens, *a, **kw)
+    fake_llm.kind = "note"
+    fake_llm.editor = {"relevant": 8, "insight": 4, "focus": 7, "readable": 8, "broken": ["その指示は、AIに渡すルールのようなもの"],
+                       "repeats": [], "comment": "note の言い直しになっている"}
+    try:
+        with mock.patch.object(research.requests, "post", fake_post), \
+             mock.patch.object(notes, "body", lambda key, limit=6000: SRC_OTHER if key == "n1" else ""), \
+             mock.patch.object(writer, "call_llm", llm), mock.patch.object(article, "BASE", tmp):
+            art = article.run(1, dry_run=True, config_path=Path(article.__file__).parent / "config.yaml")
+    finally:
+        fake_llm.kind = "news"
+        fake_llm.editor = {"relevant": 8, "insight": 7, "focus": 7, "readable": 8, "broken": [], "repeats": [], "comment": ""}
+    assert art["kind"] == "note" and art["sources"][0]["url"] == "https://note.com/alice/n/n1"   # 出典に note を載せる
+    assert "note の延長記事" in seen["write"] and "12月の新機能" in seen["write"]
+    w = art["warnings"][0]
+    assert w.startswith("編集長チェックで不合格") and "新しく分かること 4点" in w and "壊れた文: その指示は" in w
+    assert article.blocking(art["warnings"])   # 不合格は自動公開しない
+    assert "note の延長記事 / " in article.message(art, None)
 
 
 def test_roundup(tmp=Path(tempfile.gettempdir()) / "ts_roundup"):

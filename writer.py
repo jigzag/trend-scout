@@ -1,15 +1,16 @@
-"""記事の執筆（Ver.1）。
-  事実抽出 → 構成 → 執筆 → 校閲 → 類似度チェック（似すぎた段落だけ書き直し）
-方針（SPEC §7・§14）：参考記事は事実の材料にとどめる。運営者が試していないことを「試した」と書かない。
-2026-10-31〜 記事は「新ツール解説」。試さないと書けない手順や画面は書かない。
-2026-11-08〜 KJ のお手本（note「AI FREAK」）に合わせ、運営者 zag の話し言葉で「何がすごいのか・前と何が変わったか・
-いつ使えるか・自分の意見」を語る形に。
+"""記事の執筆。
+  事実抽出 → 編集会議（構成） → 執筆（お手本つき） → 校閲（事実だけ） → 段落だけの直し（逃げの表現・分かりにくい言葉・似すぎ）
+  → 編集長チェック（不合格なら自動公開しない）
+方針（SPEC §7・§14・§16）：参考記事は事実の材料にとどめる。運営者が試していないことを「試した」と書かない。
+2026-12-12〜 作り直し（docs/REDESIGN.md）：ルールを約15個に絞り、お手本（exemplar.md）を見せて書かせる。
+全文の書き直しをやめ、直すのは問題のある段落だけにする。記事は「ニュース」と「note の延長」の2種類。
 """
 from __future__ import annotations
 
 import html
 import json
 import re
+from pathlib import Path
 
 from scorer import BOOL, INT, STR, arr, call_llm, extract_json, obj_schema, unwrap
 
@@ -25,46 +26,29 @@ EXPERIENCE_WORDS = re.compile(r"(?:試して|使って|触って|検証して|�
 HEDGE_WORDS = re.compile(r"公式(?:サイト|情報|発表|案内|ページ|ヘルプ)[^。]{0,20}?(?:確認|ご確認|参照|チェック)"
                          r"|明らかにされていません|明示されていません|記載(?:が|は)ありません|公表されていません")
 
-RULES = """# 守ること
-- 書き手は運営者の zag。一人称は「自分」。読者に話しかけるような、やわらかい です・ます調で書く
-  （「〜ですね」「〜という感じです」「〜みたいなことですね」）。驚きや感想（「これはかなり大きい」「正直ワクワクします」）を入れてよい。
-  ただし「ヤバい」「笑」は記事全体で1回ずつまで。お手本は、AIにくわしい友だちが「これ、何がすごいのか」を噛み砕いて話してくれる感じ
-- 読者は、ChatGPT などのAIを普段使っていて、新しい話題に興味がある人（プログラミングはしない）。
-  API・トークン・モデル・無料枠のような言葉はなんとなく知っている。基本の言葉を一つずつ説明して情報を薄めない。
-  初心者向けに優しくしすぎるより、「技術として何が面白いのか」を中身のある説明で伝えることを優先する
-- 段落は短く。1つの p タグには1〜2文まで。言い切りや大事な一言は、それだけで1つの p にしてよい
-- 新しい仕組みや言葉は、身近なものにたとえる（例「動画は録画された映画。こちらは、その場で作られ続けるゲームみたいなもの」）。
-  対比は箇条書き（「動画：〜／ワールドモデル：〜」）にすると分かりやすい
-- かっこ書きの説明は、話の理解に欠かせない言葉だけ・記事全体で3つまで。話の筋に関係ない固有名詞（反応した人が挙げた別製品、関連サービス名）は、説明を付けるより書かない
-- 切り口（記事の主張）をはっきり言うのは、冒頭とまとめの2回だけ。本文の各節は、前の節で言ったことを言い直さず、
-  必ず新しい事実か新しい見方を1つ足す。「つまり〜ということです」で前の話をまとめ直さない
-- 情報には重みの差をつける。いちばん大事な事実1〜2個（例：何が初めてなのか・桁違いの数字・値段が何分の1か）には、
-  「なぜそれが大きいのか」まで書いて一番多く文字数を使う。小さな事実は1文か、書かない。
-  個人がSNSに書いたコメントや質問は、記事の主張に関わらなければ書かない
-- 書いてよい事実は「事実メモ」にあるものだけ。料金・回数・日付・対応環境などを推測で足さない。事実メモにないことは書かない
-- 意見・感想・予想は書いてよい（むしろ書く）。ただし事実と混ぜず、「ここからは自分の意見です」のように区切った節や、
-  「自分は〜と思っています」の形で書く。意見の中で、事実メモにない数字や「〜が発表された」のような事実を作らない
-- 「公式サイトで確認してください」「明らかにされていません」のような逃げの表現は、記事全体で1回まで
-- 「もちろん完璧とは言えません」「数字だけでは比べられません」のような予防線・ことわり書きは記事全体で1回まで。
-  調べ方の条件（だれが測ったか・測り方の違い）は1文で済ませる。ベンチマークの数字は、読者に意味が伝わる1〜2個だけにする
-- 「〜ですね」「気になるところですね」で段落をしめるのを繰り返さない（記事全体で3回まで）
-- 出典のサイト名・ブログ名・著者を本文で何度も出さない。体験談などで出どころが必要なときは、最初に1回だけ
-  「2週間ほど使った人のブログによると」のように書き、以後は書かない。参考記事の流れをなぞって要約したような記事にしない
-- 読者が使わない細部（ファイル名、体験談の人が使った別のアプリ名・設定、画面の部品名）は書かない
-- 「あなた」とは書かない（「自分」「読者」「使う人」などにする）
-- 参考記事の文章を写さない。英語の参考記事を訳さない。事実を自分の言葉で語り直す
-- 料金はドルなど元の通貨のまま書く（円に換算しない）。製品名・機能名は原文の表記のまま書く
-- 運営者はまだこのツールを触っていない。「使ってみた」「試したら」「実際に使うと」など、体験したかのような表現は禁止。
-  「まだ触れていない」「試せていない」「使えるようになったら試したい」のような、触っていないことへの言及も書かない
-  （11-08 KJ：読者はそんなことを読みたくない）。体験の話は一切せず、発表・反応・自分の考えだけで語る
-- 使い方の手順（ステップ1・2…）やボタンの押し方は書かない。始め方は1〜2文でまとめる
-- 架空の人物（「Aさんの場合」など）は作らない
-- 日付は「9月30日」「2026年10月2日」の形で書く（「2026-09-30」は使わない）
-- 「事実メモ」「参考記事」「構成」など、この指示の中の言葉を本文に出さない。出典に触れるときは「公式発表では」「報道によると」と書く"""
+RULES = """# 守ること（2026-12-12 作り直し。約50個あったものを、ぶつからないように絞った）
+- 書き手は運営者の zag。一人称は「自分」。やわらかい です・ます調。AIにくわしい友だちが「これ、何が大事なのか」を話す感じ
+- 読者は ChatGPT などを仕事で使っている、プログラミングをしない人。API・トークン・モデルのような言葉は説明しない。
+  かっこ書きの説明は、話の理解に欠かせない言葉だけ・記事全体で3つまで
+- 製品の数字・料金・日付・提供地域・仕様は、事実メモにあるものだけ書く。推測で足さない
+- 一般的な知識（仕事の進め方、業界のよくある話、考え方の整理）と、「例えば〇〇なら」のような例は書いてよい。
+  架空の例を書くときは「※説明のための例です」と1回添える。架空の人物（「Aさん」）は作らない
+- 切り口（記事の主張）をはっきり言うのは、冒頭とまとめの2回だけ。各節は前の節を言い直さず、新しい事実か見方を1つ足す
+- 情報に重みの差をつける。大事な事実1〜2個に一番字数を使い、小さな事実は1文か、書かない
+- 反対の見方・落とし穴・向いていない人を1つは入れて、話を一方的にしない
+- 運営者が試していないことを「使ってみた」「試したら」のように体験したかのように書かない。「まだ試せていない」とも書かない
+- 「公式サイトで確認してください」「明らかにされていません」のような逃げの表現と、予防線（「もちろん完璧ではありません」）は、それぞれ記事全体で1回まで
+- 「〜ではないでしょうか」「〜ですね」「非常に重要です」のような、どの記事にも書ける締めの一文を繰り返さない（それぞれ2回まで）
+- 「この」「その」「同機能」のような指す言葉は、指す先がすぐ前の文にあるときだけ使う
+- 参考記事の文章を写さない・訳さない。出典のサイト名は本文で1回までにする
+- 料金は元の通貨のまま書く。製品名・機能名は原文の表記のまま。日付は「9月30日」の形
+- 「あなた」と書かない。「事実メモ」「参考記事」「構成」など、この指示の言葉を本文に出さない"""
 
 
 def _join_sources(sources: list[dict]) -> str:
-    return "\n\n".join(f"## 参考{i + 1}: {s['title']}\nURL: {s['url']}\n{s['text']}" for i, s in enumerate(sources))
+    """参考記事を種類つきで並べる（公式・報道・人気note・ブログなど。12-12〜 数字は公式と報道から取らせるため）。"""
+    return "\n\n".join(f"## 参考{i + 1}（{s.get('kind') or 'その他'}）: {s['title']}\nURL: {s['url']}\n{s['text']}"
+                         for i, s in enumerate(sources))
 
 
 # ---------- 1. 事実抽出 ----------
@@ -105,17 +89,25 @@ FACTS_PROMPT = """あなたは調査担当の編集者です。次の話題に�
   公式のもの（公式サイトや開発元のGitHubなど）だけ。ない・自信がないなら 0
 - needs_coding: 読者がこの話題を試すのに、プログラムを書く・コマンドを打つ・設定ファイル（JSON等）を編集する必要があるなら true
 - coding_reason: needs_coding が true の理由（1文。false なら空文字）
+- note_summary: 参考の中に「人気note」があれば、その note が何を言っているか（題材と主な主張を2〜3文。中身を写さない）。なければ空文字
+参考の種類が付いている。料金・数字・日付・提供地域は「公式」か「報道」の参考を優先し、「ブログ・その他」や「人気note」だけにある数字は
+「〜という報告がある」のように出どころが分かる形で facts に入れる。
 文章をそのまま写さず、短く言い換えること。推測は入れないこと。
 **この話題に直接関係する事実だけ**を入れること。会社や製品全般の紹介、別の製品・別の機能の話、書籍やイベントの宣伝など、
 この話題を説明するのに不要なものは、参考記事に書かれていても入れない。
-{{"summary": "", "facts": [], "tool_type": "web", "requirements": [], "compare": [], "cautions": [], "history": [], "concept": [], "reactions": [], "availability": [], "relevant_sources": [], "reader_fit": true, "fit_reason": "", "official_link": 0, "download_link": 0, "needs_coding": false, "coding_reason": ""}}
+{{"summary": "", "facts": [], "tool_type": "web", "requirements": [], "compare": [], "cautions": [], "history": [], "concept": [], "reactions": [], "availability": [], "relevant_sources": [], "reader_fit": true, "fit_reason": "", "official_link": 0, "download_link": 0, "needs_coding": false, "coding_reason": "", "note_summary": ""}}
 """
 
-# ---------- 2. 構成 ----------
-OUTLINE_PROMPT = """あなたはブログ編集長です。次のブログに載せる記事の構成を作ってください。
+# ---------- 2. 編集会議（構成） ----------
+# 12-12〜 書く前に「何を持ち帰ってもらうか・一番大事な事実・書かないこと・意見を書く価値があるか」を決める。
+# 意見の節は必須にしない（言うことが無いのに型を埋めると「〜が広がると面白いと思います」のような感想になる。12-07 Gemini の記事）
+OUTLINE_PROMPT = """あなたはブログ編集長です。次のブログに載せる記事の編集会議をして、構成を決めてください。
 
 # ブログ
 {genre}
+
+# 記事の種類
+{kind_note}
 
 # 事実メモ
 {facts}
@@ -125,45 +117,51 @@ OUTLINE_PROMPT = """あなたはブログ編集長です。次のブログに載
 
 {rules}
 
-# 読まれる記事の共通点（note でスキの多いAI記事を調べた結果。2026-11-08）
-- 機能の一覧ではなく「切り口」が1つある。「この話、つまり何がすごいのか／自分の仕事や生活・お金・社会にどう関わるのか」を
-  1つの主張にして、記事全体でそれを語る（例「Soraが終わったのは技術ではなく『使い続ける理由』が弱かったからかも」
-  「AIに渡すべきは質問ではなく前提情報」「最新Claude、なにがすごいのか」）
-- 書き出しは、読者の「あるある」な気持ちや、ニュースを見た人の驚き（「え、〇〇が終わるの！？」）から入り、すぐ切り口を言う
-- 見出しは「料金」「特徴」のような札ではなく、それだけ読んでも話が分かる一言の主張にする
-  （「すごいのは画質ではなく『操作できる』こと」「日本ではまだ使えない。でも待つ価値はある」）
-- 2000〜3000文字くらいで、言いたいことが1つに絞られている。網羅しようとして長くしない
+# 読まれる記事の共通点（note でスキの多いAI記事を調べた結果。2026-11-08・12-12）
+- 読まれているのは、ニュースの言い直しではなく「やってみた話」「考え方の整理」「それで仕事がどう変わるか」
+- 機能の一覧ではなく「切り口」が1つある。書き出しは読者のあるあるや驚きから入り、すぐ切り口を言う
+- 見出しは「料金」「特徴」のような札ではなく、それだけ読んでも話が分かる一言の主張か、読者が気になる問い
 
-# 作るもの（JSONオブジェクトだけ）
-- angle: この記事の切り口（1〜2文）。事実メモから言える範囲で「つまり何が面白い・為になるのか」を1つの主張にする。
-  「〇〇が発表されました」のような事実の言い直しではなく、「〇〇は△△を変える話だ」「すごいのは□□ではなく△△だ」の形
-- title: 記事タイトル（32文字前後）。製品名と切り口を入れ、読者が思わず開きたくなる話し言葉にする
-  （例「Googleの『Genie 4』、すごいのは"遊べる動画"になったこと」「『〇〇』ってなにが凄いの？」「〇〇が終わった本当の理由、という話」）。
-  「試してみた」「使い方ガイド」「徹底解説」「まとめ」系は禁止。
-  最近の記事のタイトル（下に挙げる）と同じ型にしない（「〇〇、すごいのは△△こと」が続いているなら別の型にする）
-  最近の記事のタイトル：{recent_titles}
-- slug: URL用の英小文字とハイフン（例 chatgpt-virtual-try-on）
+# 決めること（JSONオブジェクトだけ）
+- takeaway: 読者が読み終えて持ち帰ること（1文。「〇〇のときは△△すればいい」「〇〇は□□の話だった」の形）
+- angle: 記事の切り口（1〜2文）。「〇〇が発表されました」のような事実の言い直しではなく、「すごいのは□□ではなく△△だ」の形
+- key_facts: 一番字数を使う事実（1〜2個。事実メモから）
+- skip: 事実メモにあるが書かないこと（細かい仕様・個人のSNSコメント・切り口に関係ない機能など）
+- opinion: 運営者として言う価値のある意見（1〜2文）。次のどれかに当てはまるときだけ書き、なければ空文字。
+  ・多くの人が注目している点とは別の、本当に大きい点 ・だれが得をして、だれが困るか ・時期と中身が具体的な予想
+  「〜が広がると面白い」「〜に注目したい」のような、だれでも言える感想なら空文字にする
+- title: 記事タイトル（32文字前後）。切り口が分かる話し言葉。「試してみた」「使い方ガイド」「徹底解説」「まとめ」系は禁止。
+  最近の記事のタイトルと同じ型にしない。最近の記事のタイトル：{recent_titles}
+- slug: URL用の英小文字とハイフン
 - excerpt: 検索結果に出る説明文（80〜120文字）
-- category: 記事のカテゴリ。次の中から1つ: {categories}
-- sections: 見出し(h2)の配列。[{{"h2": "", "points": ["この節で書くこと"]}}]。4〜6個。すべての節が切り口を支えるように並べる。
-  見出しは一言の主張か、話し言葉の問いかけ（「動画AIと何が違う？」「で、いつ使える？日本はまだ未定」）。
-  使える材料：{structure}
-  この順番に縛られなくてよい。切り口に関係の薄い材料は入れない。ただし「いつ・どこで使えるか・料金」と
-  「ここからは自分の意見」と「まとめ」の節は必ず作る（料金などは事実メモにある範囲で、短く）。
-  事実メモに材料がない節は作らない（料金が分からなければ料金の節は作らない）。「明らかにされていない点」だけを並べる節は作らない
+- category: 次の中から1つ: {categories}
+- sections: 見出し(h2)の配列。[{{"h2": "", "points": ["この節で書くこと"]}}]。4〜7個。
+  流れの目安：問い・あるある → 何が起きたか（短く） → 分解・仕組み・前との違い → 具体例（ラベル付き） → 反対の見方・落とし穴 →
+  （opinion があれば）立場をはっきり言う節 → 読者が次にやること → まとめ。
+  順番に縛られなくてよい。事実メモに材料がない節は作らない。「いつ・どこで使えるか・料金」は材料があれば1つの節に短くまとめる。
+  opinion が空なら意見の節は作らない。見出しに「ここからは自分の意見」は使わない（主張そのものを見出しにする）
 - image_featured: アイキャッチ画像の内容（英語1〜2文）。記事のテーマを象徴する場面や物のイラスト
-- image_body: 本文の画像の内容（英語1〜2文）。このツールが役に立つ場面（作業している人や、できあがる物）のイラスト
+- image_body: 本文の画像の内容（英語1〜2文）。この話題が役に立つ場面のイラスト
   どちらも、文字・ロゴ・実在のアプリ画面・実在の人物は入れない
-{{"angle": "", "title": "", "slug": "", "excerpt": "", "category": "", "sections": [], "image_featured": "", "image_body": ""}}
+{{"takeaway": "", "angle": "", "key_facts": [], "skip": [], "opinion": "", "title": "", "slug": "", "excerpt": "", "category": "", "sections": [], "image_featured": "", "image_body": ""}}
 """
 
+KIND_NEWS = "ニュース記事：今出た新しい道具・機能の話。読者にとって何が変わるかを中心にする"
+KIND_NOTE = ("note の延長記事：note で人気の記事（事実メモの note_summary）と同じ題材で、その先を書く。"
+             "人気 note は冒頭近くでリンク付きで1回紹介し（「〇〇さんのnoteが話題です」）、中身を言い換えて書かない。"
+             "読者はその note を読んだか、同じ関心を持っている前提。記事の中心は note に書いていない新しいこと"
+             "（新しい事実・ほかの道具との比較・運営者メモ）にする。足すことの案：{add}")
+
 # ---------- 3. 執筆 ----------
-WRITE_PROMPT = """あなたはブログライターです。構成と事実メモに沿って記事本文を書いてください。
+WRITE_PROMPT = """あなたはブログライターです。編集会議で決めた構成と事実メモに沿って記事本文を書いてください。
 
 # ブログ
 {genre}
 
-# 構成
+# 記事の種類
+{kind_note}
+
+# 編集会議で決めたこと（構成）
 {outline}
 
 # 事実メモ
@@ -174,45 +172,26 @@ WRITE_PROMPT = """あなたはブログライターです。構成と事実メ�
 
 {rules}
 
+# お手本（動きだけを真似する。言い回しと中身は真似しない）
+{exemplar}
+
 # 書き方
-- 本文は {min_chars}〜{max_chars} 文字
+- 本文は {min_chars}〜{max_chars} 文字。材料が少なければ短くてよい。同じことを言い直す水増しはしない
 - HTMLだけを出力する。使ってよいタグは h2, h3, p, ul, ol, li, strong, table, tr, th, td のみ（h1・タイトル・コードフェンスは出さない。div は「ざっくり言うと」と「運営者のひとこと」の囲みだけ）
-- 構成の angle（切り口）が記事の芯。どの節も、切り口につながるように書く。機能を並べるだけの節にしない
-- 冒頭（最初のh2の前）は「こんにちは、zagです。」で始め、読者の「あるある」な気持ちや、ニュースを見た人の驚きから入る。
-  そのあと3〜5文以内に、切り口を自分の言葉で一言で言う（「結論から言うと、これは〇〇の話です」）。見出しに「導入」「はじめに」は使わない
+- 冒頭（最初のh2の前）は「こんにちは、zagです。」で始め、読者のあるあるや驚きから入る。3〜5文以内に切り口を言う。見出しに「導入」「はじめに」は使わない
 - そのすぐ後（最初のh2の前）に、次の形で「ざっくり言うと」の囲みを必ず入れる。
   {easy_div}<p><strong>ざっくり言うと</strong></p><ul><li>…</li><li>…</li><li>…</li></ul></div>
-  中身は3〜4項目の箇条書き。専門用語を使わずに、ひと目で分かる言葉で書く。
-  「何をしてくれる道具か（身近なものにたとえて『〜みたいなもの』）」「何がうれしいか」「いくらで、だれ向けか」が分かるようにする
-- 新しくなった点は「1. 〜」「2. 〜」のように番号を付けた h3 か箇条書きで、1つずつ「何が変わって、何がうれしいか」を書く
-- history があれば「これまでの流れ」を日付付きの箇条書き（ul）にまとめ、「今回、何が足りなかった所を埋めにきたのか」につなぐ
-- reactions のうち、メディア・専門家・企業・株価・多くのユーザーの反応のように、話の重みを示すものだけを紹介する
-  （だれの反応か添え、短く言い換える）。個人のコメントや質問しかなければ「みんなの反応」の節は作らない
-- 「いつ・どこで使えるか・料金・日本では」は必ず1つの節にまとめる（事実メモにある範囲で。結論から書く）
-- 「ここからは自分の意見です」の節を「まとめ」の前に必ず作る。見出しは「ここからは自分の意見：」のあとに主張そのものを書く。
-  読者が記事を読む前には思いつかなかった見方を1つ出す。次のどれかを必ず入れる：
-  ・多くの人が注目している点とは別の、本当に大きいと思う点（「みんな〇〇に驚いているけど、本当に効くのは△△」）
-  ・だれが得をして、だれが困るか（どの会社・どんな仕事・どんな使い方）
-  ・時期と中身が具体的な予想（「1年以内に〇〇のアプリでも△△が当たり前になる」）
-  「〜が変わるかもしれない」「〜に注目しています」「意味のある変化だと思う」「眺めてみるだけでも」のような、だれでも書ける感想は禁止。
-  事実の説明を意見の節に入れない（事実は前の節で済ませる）。「〜と思います」「期待したいです」のような無難な感想で終わらせず、
-  はっきりした立場（「これは〇〇より△△の方が大きい話だと思う」「数年後には□□が当たり前になると予想します」）と
-  具体的な場面（だれが・どんなときに・どう変わるか）を書く。この先どう変わりそうか、数年後どうなっていそうか、
-  だれにとって大きいかを、自分の考えとして書く（箇条書きの未来予想を入れてよい）
-- 「まとめ」では、切り口をもう一度一言で言い、どんな人が何から始めるとよいか・今できること（待つ・登録する・無料で触る など）を書く
-- 同じ事実（「勝手に公開されない」「クレジットを消費する」など）は、記事全体で2回までにする。注意点・まとめで言い直さない
-- 次の節の中身を先に要約するだけの節（2〜3文で「〜できる点が利点です」と言うだけ）は作らない。見出しが違っても中身が同じ節を2つ作らない
-- 仕様の細かい話は読者が判断に使うものだけ。対応パソコンは「Mac と Windows 11 で使える（Windows は開発途中の版）」のように1〜2文。
-  チップの種類・OSの細かい版・機種ごとの精度の差・残りライセンス数・つなげられる外部サービスとそのプラン名の一覧は書かない
-- ダウンロードして使うアプリや、日本語に対応しているサービスで「日本での提供状況は明記されていません」とは書かない
-- 事実が少ない話題なら、{min_chars} 文字より短くてよい。同じことを言い直すような水増しはしない。「よくある疑問」の節は作らない
-- 「似たツールとの違い」は、事実メモの compare にあることだけを書く。なければ「一般的なAIは〜」のような推測の比較は書かず、節ごと作らない
+  中身は3〜4項目。takeaway と key_facts が分かるように、ひと目で分かる言葉で書く
+- key_facts には「なぜそれが大きいのか」まで書いて一番字数を使う。skip に挙がったことは書かない
+- opinion があれば、その節で立場をはっきり言い、具体的な場面（だれが・どんなときに・どう変わるか）を添える。opinion が空なら意見の節は作らない
+- 最後のほうで、読者が次にやれること（待つ・登録する・〇〇のときに使ってみる・考え方の手順）を書く。ボタンの押し方のような操作手順は書かない
+- 「まとめ」では切り口をもう一度一言で言う
 - 運営者メモがあるときだけ、<div class="{note_class}"><h2>運営者のひとこと</h2>…</div> を「まとめ」の前に入れ、メモの内容を運営者の言葉として書く（メモにないことは足さない）
-- 参考記事の一覧や出典リンクは書かない（あとで自動で付ける）
+- 参考記事の一覧や出典リンクは書かない（あとで自動で付ける）。人気 note を紹介するときだけ <a href="URL">題名</a> でリンクしてよい
 """
 
-# ---------- 4. 校閲 ----------
-REVIEW_PROMPT = """あなたは校閲者です。記事を事実メモと照らし合わせ、問題を直した完成版のHTMLを出力してください。
+# ---------- 4. 校閲（12-12〜 事実の間違いだけ。文体は直さない。何度も書き直すと文が平らになり、壊れるため） ----------
+REVIEW_PROMPT = """あなたは校閲者です。記事を事実メモと照らし合わせ、事実の間違いだけを直した完成版のHTMLを出力してください。
 
 # 事実メモ
 {facts}
@@ -220,23 +199,12 @@ REVIEW_PROMPT = """あなたは校閲者です。記事を事実メモと照ら�
 # 運営者メモ
 {memo}
 
-{rules}
-
-# チェックすること
-1. 事実メモにない数字・料金・日付・仕様が書かれていたら、その文ごと削除する（「公式サイトで確認」に置き換えない）
-1b. 提供地域・提供時期・料金などで記事の中に食い違いがあれば（「日本で提供開始」と「米国限定」など）、新しい情報だけを残し、
-   古い情報の文は消す。どちらが新しいか分からなければ、両方とも断定しない書き方にする
-1c. 「ここからは自分の意見」の節に、参考記事の主張や研究の紹介（事実の説明）があれば消す。自分の主張だけを残す
-2. 体験したかのような表現（運営者のひとこと の囲みの外）を、一般的な説明に直す。
-   運営者の意見・感想・予想（「自分は〜と思います」「ここからは自分の意見です」の節）と、やわらかい話し言葉の口調は消さない・硬くしない
-3. 使い方の手順（ステップ1・2…、ボタンの押し方）や、架空の人物（「Aさんの場合」など）の話があれば、
-   「何ができるか・どんな場面で役立つか」の説明に直すか、消す
-3b. 「ざっくり言うと」の囲み（class="{easy_class}" の div）は消さない。中に専門用語や英語があれば、やさしい言葉に直す。
-   本文のかっこ書きの説明は、話の理解に欠かせないものだけ3つまで残し、ほかは消す（説明を足さない）
-4. 誤字・不自然な日本語・同じ内容の繰り返し（同じ事実や同じ主張が2回以上出てきたら、いちばん大事な1か所だけ残す。記事の主張は冒頭とまとめの2回まで）。
-   「負担を減らせます」「役立ちます」「助けになります」のような同じ締めの言い回しが続いていたら、言い換えるか、中身のない文なら消す
-5. 「公式サイトで確認してください」「明らかにされていません」「記載がありません」などの逃げの表現は、記事全体で1回まで残し、
-   それ以外は文ごと消す。「〜と案内されています」「〜と説明されています」は、言い切りの形に直す
+# 直すこと（これ以外は1文字も変えない。言い回し・口調・構成・長さは直さない）
+1. 事実メモにない製品の数字・料金・日付・提供地域・仕様を断定している文は、その文ごと消す
+   （一般的な知識や「例えば〇〇なら」の例、運営者の意見・予想は消さない）
+2. 事実メモと食い違う数字・日付・名前は、事実メモに合わせて直す
+3. 記事の中で提供地域・時期・料金が食い違っていたら、新しい情報だけを残す
+4. 体験したかのような表現（「使ってみた」「試したら」。運営者のひとこと の囲みの外）は、体験でない言い方に直す
 
 # 記事
 {article}
@@ -262,8 +230,9 @@ FACTS_SCHEMA = obj_schema({"summary": STR, "facts": arr(obj_schema({"fact": STR,
                            "reactions": arr(STR), "availability": arr(STR),
                            "relevant_sources": arr(INT), "reader_fit": BOOL, "fit_reason": STR,
                            "official_link": INT, "download_link": INT,
-                           "needs_coding": BOOL, "coding_reason": STR})
-OUTLINE_SCHEMA = obj_schema({"angle": STR, "title": STR, "slug": STR, "excerpt": STR, "category": STR,
+                           "needs_coding": BOOL, "coding_reason": STR, "note_summary": STR})
+OUTLINE_SCHEMA = obj_schema({"takeaway": STR, "angle": STR, "key_facts": arr(STR), "skip": arr(STR),
+                             "opinion": STR, "title": STR, "slug": STR, "excerpt": STR, "category": STR,
                              "sections": arr(obj_schema({"h2": STR, "points": arr(STR)})),
                              "image_featured": STR, "image_body": STR})
 REWRITE_SCHEMA = obj_schema({"blocks": arr(STR)})
@@ -317,23 +286,29 @@ def add_links(body: str, official: str, download: str, tool_type: str = "") -> s
     return body[:j] + block + "\n" + body[j:] if j != -1 else block + body
 
 
-# 記事の材料（2026-11-08〜 KJ がお手本に選んだ AI FREAK の Genie 4 の記事の形。試さないと書けない手順・画面は入れない）
-# 同日、note の人気記事を調べて「固定の順番」ではなく「切り口1つ＋それを支える材料」に変更（angle）
-STRUCTURE = ("何が出たの？（どんな道具か・だれが・いつ。公式のデモ動画はここに自動で入る）→ "
-             "そもそも〇〇ってなに？（新しい仕組みや言葉を、身近なたとえと対比の箇条書きで。concept や新しい言葉があるときだけ）→ "
-             "前と何が変わった？（history があれば流れの箇条書き、新しい点を番号付きで）→ "
-             "みんなの反応（reactions があるときだけ）→ で、いつ使える？料金は？日本では？ → "
-             "ここからは自分の意見（この先どう変わるか・数年後の予想）→ まとめ（だれが何から始めるとよいか）")
+EXEMPLAR_PATH = Path(__file__).parent / "exemplar.md"
+
+
+def exemplar() -> str:
+    try:
+        return EXEMPLAR_PATH.read_text(encoding="utf-8")
+    except OSError:
+        return "（なし）"
+
+
+def kind_note(kind: str = "news", add: str = "") -> str:
+    return KIND_NOTE.format(add=add or "（なし）") if kind == "note" else KIND_NEWS
 
 
 def make_outline(genre: str, facts: dict, memo: str, cfg: dict, categories: list[str] | None = None,
-                 recent_titles: list[str] | None = None) -> dict:
+                 recent_titles: list[str] | None = None, kind: str = "news", add: str = "") -> dict:
     cats = categories or ["その他"]
     schema = json.loads(json.dumps(OUTLINE_SCHEMA))
     schema["properties"]["category"] = {"type": "string", "enum": cats}  # 決めたカテゴリ以外は選ばせない
     raw = call_llm(OUTLINE_PROMPT.format(genre=genre.strip(), facts=json.dumps(facts, ensure_ascii=False),
                                          memo=memo or "（なし）", rules=RULES, categories="、".join(cats),
-                                         structure=STRUCTURE, recent_titles="／".join(recent_titles or []) or "（なし）"),
+                                         kind_note=kind_note(kind, add),
+                                         recent_titles="／".join(recent_titles or []) or "（なし）"),
                    cfg, 4000, schema, "outline")
     out = extract_json(raw)
     if out.get("category") not in cats:  # Anthropic など形式を保証しない場合
@@ -341,11 +316,12 @@ def make_outline(genre: str, facts: dict, memo: str, cfg: dict, categories: list
     return out
 
 
-def write_body(genre: str, outline: dict, facts: dict, memo: str, opt: dict, cfg: dict) -> str:
+def write_body(genre: str, outline: dict, facts: dict, memo: str, opt: dict, cfg: dict,
+               kind: str = "news", add: str = "") -> str:
     raw = call_llm(WRITE_PROMPT.format(
-        genre=genre.strip(), outline=json.dumps(outline, ensure_ascii=False),
-        facts=json.dumps(facts, ensure_ascii=False), memo=memo or "（なし）", rules=RULES,
-        min_chars=opt.get("min_chars", 3000), max_chars=opt.get("max_chars_body", 4000), note_class=NOTE_CLASS,
+        genre=genre.strip(), outline=json.dumps(outline, ensure_ascii=False), kind_note=kind_note(kind, add),
+        facts=json.dumps(facts, ensure_ascii=False), memo=memo or "（なし）", rules=RULES, exemplar=exemplar(),
+        min_chars=opt.get("min_chars", 2500), max_chars=opt.get("max_chars_body", 4000), note_class=NOTE_CLASS,
         easy_div=EASY_DIV),
         cfg, 16000)
     return strip_fence(raw)
@@ -353,83 +329,147 @@ def write_body(genre: str, outline: dict, facts: dict, memo: str, opt: dict, cfg
 
 def review(article: str, facts: dict, memo: str, cfg: dict) -> str:
     raw = call_llm(REVIEW_PROMPT.format(facts=json.dumps(facts, ensure_ascii=False), memo=memo or "（なし）",
-                                        rules=RULES, article=article, easy_class=EASY_CLASS), cfg, 16000)
+                                        article=article), cfg, 16000)
     out = strip_fence(raw)
     # 校閲で極端に短くなったら（途中で切れた等）元の記事を使う
     return out if len(plain(out)) >= len(plain(article)) * 0.6 else article
 
 
-# ---------- 4b. 逃げの表現を削る ----------
-HEDGE_PROMPT = """次の記事には「公式サイトで確認してください」「明らかにされていません」のような、読者に調べ物を押し付ける表現が多すぎます。
-記事全体で1回だけ残し（料金や対応環境など、読者の判断にいちばん影響する箇所）、それ以外は文ごと削ってください。
-削ったことで中身のなくなった箇条書きや、質問だけ残った「よくある疑問」の項目も消してください。
-「〜と案内されています」「〜と説明されています」は言い切りの形（「〜です」「〜できます」）に直してください。
-ほかの内容・事実・HTMLタグは変えないでください。
+# ---------- 4b. 段落だけの直し（12-12〜） ----------
+# 全文を書き直させると、文が平らになったり壊れたりする（12-07「その指示は、AIに渡す仕事のルールのようなもの」＝
+# 「システム指示」を言い換えの工程が消した跡）。直すのは問題のある段落だけにする。
+FIX_BLOCKS_PROMPT = """次の段落だけを直してください。
+# 直すこと
+{task}
+# 守ること
+- 入力と同じ順番・同じ数で返す。HTMLタグの種類はそのまま。直す必要のない段落は入力のまま返す
+- 段落をまるごと消すときは空文字 "" を返す
+- 言葉を言い換えるとき、「その〇〇」「この仕組み」「同機能」のような指す先のない言葉に置き換えない。うまく言い換えられない言葉はそのまま残す
+- 事実（数字・料金・日付・機能）は変えない・足さない。説明を足して長くしない
 
-# 記事
-{article}
+# 段落（JSON配列）
+{blocks}
 
 # 出力
-直したHTMLだけ（説明やコードフェンスは不要）
+次の形式のJSONだけ: {{"blocks": ["直した段落", ...]}}
 """
+FIX_SCHEMA = obj_schema({"blocks": arr(STR)})
+
+
+def fix_blocks(article: str, blocks: list[str], task: str, cfg: dict) -> str:
+    """blocks（記事の中の段落HTML）だけを直して差し替える。失敗したら元のまま。"""
+    if not blocks:
+        return article
+    try:
+        new = unwrap(extract_json(call_llm(FIX_BLOCKS_PROMPT.format(task=task, blocks=json.dumps(blocks, ensure_ascii=False)),
+                                           cfg, 8000, FIX_SCHEMA, "fix")), "blocks")
+    except Exception as e:  # noqa: BLE001
+        print(f"[writer] 段落の直しに失敗 {e}")
+        return article
+    if len(new) != len(blocks):
+        print(f"[writer] 段落の数が合わないので直さない（{len(blocks)}→{len(new)}）")
+        return article
+    for old, nb in zip(blocks, new):
+        if isinstance(nb, str):
+            article = article.replace(old, nb.strip(), 1)
+    return article
+
+
+HEDGE_TASK = ("「公式サイトで確認してください」「明らかにされていません」のような、読者に調べ物を押し付ける表現を、文ごと削る。"
+              "「〜と案内されています」「〜と説明されています」は言い切りの形にする。削って中身がなくなった段落は空文字にする")
 
 
 def trim_hedges(article: str, cfg: dict) -> str:
-    """逃げの表現が2回以上なら、1回だけ残して削らせる。"""
-    if len(HEDGE_WORDS.findall(plain(article))) <= 1:
+    """逃げの表現が2回以上なら、2回目以降を含む段落だけ直す（最初の1回は残す）。"""
+    hits = [m.group(0) for m in BLOCK_RE.finditer(article) if HEDGE_WORDS.search(plain(m.group(0)))]
+    if len(HEDGE_WORDS.findall(plain(article))) <= 1 or len(hits) <= 1:
         return article
-    out = strip_fence(call_llm(HEDGE_PROMPT.format(article=article), cfg, 16000))
-    return out if len(plain(out)) >= len(plain(article)) * 0.6 else article
+    return fix_blocks(article, hits[1:], HEDGE_TASK, cfg)
 
 
 # ---------- 4c. 分かりやすさチェック ----------
 CLARITY_PROMPT = """あなたは、ChatGPT などのAIを普段使っている、プログラミングをしない読者です。
 AI・API・モデル・トークン・無料枠・アプリ・SNS・ダウンロード・ログイン・プランのような言葉は分かります（挙げない）。
 話の筋を追うのに困る言葉だけを挙げてください。製品名やサービス名は、話の筋が分かれば挙げない。
-次の記事を読んで、説明なしでは意味が分からない言葉と、読んでも「で、自分に何がうれしいの？」となる文を挙げてください。
+次の記事を読んで、説明なしでは意味が分からない言葉と、読んでも意味が分からない文を挙げてください。
+「その〇〇」「この仕組み」のように、何を指しているか分からない言葉がある文も挙げてください。
 
 # 記事
 {text}
 
 # 出力（JSONだけ）
 - words: 説明なしでは話の筋が追えない言葉（記事に出てくる表記のまま。最大3個。なければ空配列）
-- sentences: 意味が分からない文（記事からそのまま抜き出す。最大5個）
+- sentences: 意味が分からない文・何を指すか分からない文（記事からそのまま抜き出す。最大5個）
 {{"words": [], "sentences": []}}
 """
 CLARITY_SCHEMA = obj_schema({"words": arr(STR), "sentences": arr(STR)})
 
-EASY_FIX_PROMPT = """次の記事には、AIにくわしくない読者には分からない言葉と文があります。分かるように直した完成版のHTMLを出力してください。
-- 言葉：ふつうの言葉に言い換える。言い換えられないときは、初めて出たところにだけかっこで短い説明を足す（2回目以降は付けない）
-  長い言い換え（「端末」→「スマートフォンやパソコン」など）は最初の1回だけにし、2回目からは「スマホ」「手元の機器」のように短くする
-- 文：意味が通る文に書き直す。読者に関係ない文なら消す。説明を足して長くしない
-- 事実（数字・料金・機能・日付）は変えない・足さない。HTMLタグ、見出し、囲み（div）はそのまま残す
-- 挙げていない部分は変えない
-
-# 分からない言葉
-{words}
-
-# 分からない文
-{sentences}
-
-# 記事
-{article}
-
-# 出力
-直したHTMLだけ（説明やコードフェンスは不要）
-"""
+CLARITY_TASK = ("次の言葉と文が、AIにくわしくない読者には分からない。分かるように直す。"
+                "言葉は、ふつうの言葉に言い換えるか、初めて出た段落にだけかっこで短い説明を足す（2回目以降は付けない）。"
+                "文は意味が通るように書き直す。何を指すか分からない「その〇〇」は、指しているものの名前に戻す。\n"
+                "分からない言葉：{words}\n分からない文：\n{sentences}")
 
 
 def clarify(article: str, cfg: dict) -> tuple[str, dict]:
-    """AIにくわしくない読者の立場で読ませ、分からない言葉・文を挙げさせて直す。返り値: (記事, {"words": [...], "sentences": [...]})"""
+    """読者の立場で読ませ、分からない言葉・文を挙げさせて、その段落だけ直す。返り値: (記事, {"words": [...], "sentences": [...]})"""
     found = extract_json(call_llm(CLARITY_PROMPT.format(text=plain_text(article)), cfg, 8000, CLARITY_SCHEMA, "clarity"))
     words, sentences = found.get("words") or [], found.get("sentences") or []
     report = {"words": words, "sentences": sentences}
     if not words and not sentences:
         return article, report
-    out = strip_fence(call_llm(EASY_FIX_PROMPT.format(
-        words="、".join(words) or "（なし）", sentences="\n".join(f"- {s}" for s in sentences) or "（なし）",
-        article=article), cfg, 16000))
-    return (out if len(plain(out)) >= len(plain(article)) * 0.6 else article), report
+    keys = [re.sub(r"\s+", "", w) for w in words] + [re.sub(r"\s+", "", x)[:20] for x in sentences]
+    targets, seen_words = [], set()
+    for m in BLOCK_RE.finditer(article):
+        text = plain(m.group(0))
+        hit = [k for k in keys if k and k in text]
+        new_words = [k for k in hit if k in words and k not in seen_words]
+        if new_words or any(k not in words for k in hit):   # 言葉は初めて出た段落だけ、文はその段落
+            targets.append(m.group(0))
+            seen_words.update(new_words)
+    task = CLARITY_TASK.format(words="、".join(words) or "（なし）", sentences="\n".join(f"- {x}" for x in sentences) or "（なし）")
+    return fix_blocks(article, targets[:8], task, cfg), report
+
+
+# ---------- 4d. 編集長チェック（12-12〜。ルール違反がなくても、読んで面白くなければ自動公開しない） ----------
+EDITOR_PROMPT = """あなたは、AIを仕事で使う非エンジニア向けブログの編集長です。公開前の記事を読んで、読者の立場で採点してください。
+
+# この記事で読者に持ち帰ってほしいこと
+{takeaway}
+
+# 記事
+{text}
+
+# 採点（0〜10）
+- relevant: 読者（ChatGPT などを仕事で使う、プログラミングをしない人）が「自分に関係ある」と思えるか。開発者向けの話なら低い
+- insight: ニュースの言い直しではなく、読んで新しく分かること（見方・比較・具体例・次にやること）があるか
+- focus: 同じことの繰り返しや水増しがなく、話が切り口に絞られているか
+- readable: 文がつながっていて読みやすいか
+
+# 書き出すもの
+- broken: 壊れた文（何を指すか分からない「その〇〇」、主語と述語が合わない文、途中で切れた文）。記事からそのまま抜き出す。なければ空配列
+- repeats: 2回以上言い直している主張（短く）。なければ空配列
+- comment: 編集長として一番直したい点（1文）
+{{"relevant": 0, "insight": 0, "focus": 0, "readable": 0, "broken": [], "repeats": [], "comment": ""}}
+"""
+EDITOR_SCHEMA = obj_schema({"relevant": INT, "insight": INT, "focus": INT, "readable": INT,
+                            "broken": arr(STR), "repeats": arr(STR), "comment": STR})
+
+
+def editor_check(article: str, takeaway: str, cfg: dict, min_score: int = 6) -> dict:
+    """返り値: 採点 ＋ ok（すべて min_score 以上で、壊れた文がない）＋ problems（LINE に出す理由）。
+    失敗したら ok=True（チェックの失敗で記事を止めない）。"""
+    try:
+        r = extract_json(call_llm(EDITOR_PROMPT.format(takeaway=takeaway or "（なし）", text=plain_text(article)),
+                                  cfg, 6000, EDITOR_SCHEMA, "editor"))
+    except Exception as e:  # noqa: BLE001
+        print(f"[writer] 編集長チェックに失敗 {e}")
+        return {"ok": True, "problems": [], "error": str(e)[:200]}
+    names = {"relevant": "読者に関係ある", "insight": "新しく分かること", "focus": "話の絞り込み", "readable": "読みやすさ"}
+    problems = [f"{names[k]} {r.get(k, 0)}点" for k in names if int(r.get(k, 0) or 0) < min_score]
+    broken = [b for b in r.get("broken") or [] if b]
+    if broken:
+        problems.append("壊れた文: " + " / ".join(b[:40] for b in broken[:3]))
+    return {**r, "ok": not problems, "problems": problems}
 
 
 def plain_text(article: str) -> str:
@@ -529,7 +569,7 @@ def tidy(article: str) -> str:
 
 
 # ---------- 機械チェック ----------
-def check_rules(article: str, memo: str, min_chars: int = 3000, tool_type: str = "") -> list[str]:
+def check_rules(article: str, memo: str, min_chars: int = 2500, tool_type: str = "") -> list[str]:
     warnings = []
     if re.search(r"<h3[^>]*>[^<]*ステップ", article):
         warnings.append("使い方の手順（ステップ）が書かれている（試していないので書かない方針）")
@@ -541,8 +581,6 @@ def check_rules(article: str, memo: str, min_chars: int = 3000, tool_type: str =
         warnings.append("体験したかのような表現: " + "、".join(words))
     if EASY_CLASS not in article:
         warnings.append("「ざっくり言うと」の囲みがない")
-    if "意見" not in "".join(re.findall(r"<h2[^>]*>(.*?)</h2>", article)):
-        warnings.append("意見の節がない（「ここからは自分の意見」の見出しがない）")
     hedges = len(HEDGE_WORDS.findall(plain(article)))
     if hedges > 1:
         warnings.append(f"「公式で確認」「明らかにされていない」系の表現が{hedges}回（1回までにしたい）")

@@ -156,11 +156,32 @@ def find_pricing(query: str, opt: dict, used: set[str]) -> dict | None:
     return None
 
 
+def source_kind(url: str, opt: dict, official: bool = False) -> str:
+    """参考記事の種類（12-12〜 数字は公式・報道から取らせ、まとめサイトは使わないため）。"""
+    dom = _domain(url)
+    match = lambda ds: any(dom == d or dom.endswith("." + d) for d in ds)  # noqa: E731
+    if official or match(opt.get("official_domains", [])):
+        return "公式"
+    if match(opt.get("news_domains", [])):
+        return "報道"
+    if dom == "note.com":
+        return "ブログ・その他（note）"
+    return "ブログ・その他"
+
+
+def _label(sources: list[dict], opt: dict, official_first: bool = False) -> list[dict]:
+    for i, s in enumerate(sources):
+        if not s.get("kind"):
+            s["kind"] = "公式" if s.get("pricing") else source_kind(s["url"], opt, official_first and i == 0)
+        s["text"] = s["text"][:opt.get("max_chars", 6000)]
+    return sources
+
+
 def gather(candidate: dict, opt: dict) -> list[dict]:
     """候補の元記事 + 別ドメインの関連記事で、最大 max_sources 件の参考記事を返す。
     返り値: [{title, url, text}]（text は max_chars で切る）"""
     item = candidate["item"]
-    max_sources, max_chars = opt.get("max_sources", 3), opt.get("max_chars", 6000)
+    max_sources = opt.get("max_sources", 3)
     sources = []
     main_text = extract([item["url"]]).get(item["url"], "")
     if len(main_text) >= MIN_TEXT:
@@ -189,6 +210,39 @@ def gather(candidate: dict, opt: dict) -> list[dict]:
         if r:
             print(f"[research] 料金のページを追加: {r['url']}")
             sources.append({**r, "pricing": True})
-    for s in sources:
-        s["text"] = s["text"][:max_chars]
-    return sources
+    # 公式の発表（Google・OpenAI などの RSS）から来た候補は、元記事が「公式」
+    return _label(sources, opt, official_first=item.get("source") in opt.get("official_sources", []))
+
+
+def gather_note(candidate: dict, opt: dict) -> list[dict]:
+    """note の延長記事の参考：人気 note（無料部分）＋ 関係するニュース ＋ 同じ題材の新しい情報。
+    note は「読者が知っている話」として渡し、中身は写させない（類似度チェックにも入れる）。"""
+    import notes   # 循環 import を避ける
+    note, news = candidate["note"], candidate.get("news") or {}
+    sources = []
+    text = notes.body(note["key"])
+    if len(text) >= 300:   # 有料 note は無料部分が短いことがある
+        sources.append({"title": note["title"], "url": note["url"], "text": text, "kind": "人気note"})
+    else:
+        sources.append({"title": note["title"], "url": note["url"], "kind": "人気note",
+                        "text": f"（無料部分が短いため題名だけ）{note['title']}"})
+    used = {_domain(note["url"])}
+    if news.get("url"):
+        t = extract([news["url"]]).get(news["url"], "")
+        if len(t) >= MIN_TEXT:
+            sources.append({"title": news.get("title", ""), "url": news["url"], "text": t})
+            used.add(_domain(news["url"]))
+    query = candidate.get("detail", {}).get("query") or note["title"]
+    try:
+        found = search(query, opt)
+    except Exception as e:  # noqa: BLE001
+        print(f"[research] 検索失敗 {e}")
+        found = []
+    for r in found:
+        if len(sources) >= opt.get("max_sources", 4):
+            break
+        if _domain(r["url"]) in used or len(r["text"]) < MIN_TEXT or not usable(r, opt):
+            continue
+        sources.append(r)
+        used.add(_domain(r["url"]))
+    return _label(sources, opt)

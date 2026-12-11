@@ -245,6 +245,53 @@ def test_line_payload():
     assert kw["headers"]["Authorization"] == "Bearer tok"
     assert kw["json"] == {"to": "U123", "messages": [{"type": "text", "text": "hello"}]}
 
+def test_vet_and_note(tmp_path=Path(tempfile.gettempdir()) / "ts_note"):
+    """12-12〜 ネタ選びの2段目（材料の確認）と、note の延長記事の候補。"""
+    import shutil, notes, planner, research
+    shutil.rmtree(tmp_path, ignore_errors=True); tmp_path.mkdir()
+    os.environ["TAVILY_API_KEY"] = "tvly-x"
+    today = date.today().isoformat()
+    NOTES = {"data": {"notes": {"contents": [
+        {"key": "n1", "name": "Meta Muse活用法6選！試してみた", "like_count": 2480, "price": 0, "publish_at": today + "T10:00:00",
+         "user": {"urlname": "alice", "nickname": "アリス"}},
+        {"key": "n2", "name": "note副業で月10万円を目指す", "like_count": 5000, "price": 0, "publish_at": today + "T10:00:00",
+         "user": {"urlname": "bob"}},                                    # 副業は除く
+        {"key": "n3", "name": "ChatGPTでブレストをすると無限にできる", "like_count": 3788, "price": 0,
+         "publish_at": "2023-03-16T10:00:00", "user": {"urlname": "carol"}}]}}}   # 古い記事は除く
+    def get(url, **kw):
+        if "note.com/api/v3/searches" in url:
+            return Resp(js=NOTES if kw["params"]["start"] == 0 else {"data": {"notes": {"contents": []}}})
+        return fake_get(url, **kw)
+    vet_prompts = []
+    def plan_llm(prompt, cfg, max_tokens=4000, *a, **kw):
+        if "本当に記事にできるか" in prompt:
+            vet_prompts.append(prompt)
+            ids = [int(l[1:l.index("]")]) for l in prompt.splitlines() if l.startswith("[")]
+            # 音声合成（VoiceForge/TTS）は開発者向けとして見送る
+            return json.dumps({"items": [{"id": i, "material": 7, "reader": 2 if ("TTS" in l or "VoiceForge" in l) else 8, "reason": "r"}
+                                         for i, l in zip(ids, [l for l in prompt.splitlines() if l.startswith("[")])]})
+        if "延長記事の題材" in prompt:
+            listed = prompt.split("# note の人気記事", 1)[1].split("# 今週のニュース")[0]
+            assert "Muse" in listed and "副業" not in listed and "ブレスト" not in listed
+            return json.dumps({"pick": 0, "news": -1, "add": "new_fact", "add_what": "12月の新機能で何が変わったか",
+                               "angle": "Museの活用法、新機能でここまで変わった", "query": "Meta Muse new features", "why": "需要がある"},
+                              ensure_ascii=False)
+        raise AssertionError(prompt[:60])
+    tav = lambda url, body: {"results": [{"title": "関連", "url": "https://news.example/x", "content": "説明"}]}
+    with mock.patch.object(sources.requests, "get", get),          mock.patch.object(scorer, "call_llm", fake_llm), mock.patch.object(planner, "call_llm", plan_llm),          mock.patch.object(research, "_tavily", tav), mock.patch.object(notes.time, "sleep", lambda s: None),          mock.patch.object(main, "send_line", lambda t: None), mock.patch.object(main, "BASE", tmp_path):
+        text = main.run(config_path=Path(main.__file__).parent / "config.yaml")
+    os.environ.pop("TAVILY_API_KEY", None)
+    assert vet_prompts and "関連記事:" in vet_prompts[0]
+    assert "VoiceForge" not in text and "TTS beats" not in text        # 読者に関係ないので見送り
+    assert text.count("■") == 3 and "■3.【noteの延長】Meta Muse活用法6選" in text
+    assert "足すこと: 新しい事実：12月の新機能" in text and "https://note.com/alice/n/n1" in text
+    assert "材料7 読者8" in text
+    cands = json.loads(next((tmp_path / "data" / "candidates").glob("*.json")).read_text(encoding="utf-8"))
+    assert cands[2]["kind"] == "note" and cands[2]["note"]["key"] == "n1" and cands[2]["detail"]["query"] == "Meta Muse new features"
+    seen = json.loads((tmp_path / "data" / "seen.json").read_text(encoding="utf-8"))
+    assert any("note.com/alice/n/n1" in u for u in seen)               # 同じ note は次から出さない
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"): fn(); print("OK", name)

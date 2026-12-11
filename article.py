@@ -69,9 +69,13 @@ def build(cfg: dict, cand: dict, memo: str) -> dict:
     # 細かい直し（予防線・言い換え・似すぎ）は安いモデルで（2026-11-10 KJ）。書く・校閲は lc のまま
     light = {**lc, **(opt.get("light_llm") or {})}
     item = cand["item"]
+    kind = cand.get("kind", "news")
+    add = cand.get("detail", {}).get("add", "")
     topic = f"{item['title']}（{cand.get('detail', {}).get('summary', '')}）"
+    if kind == "note":   # 12-12〜 note の延長記事：人気 note の題材で「その先」を書く
+        topic = f"note の人気記事「{item['title']}」の題材の、その先（{add}）"
 
-    sources = research.gather(cand, opt)
+    sources = research.gather_note(cand, opt) if kind == "note" else research.gather(cand, opt)
     if not sources:
         raise RuntimeError(f"参考記事の本文を1件も取得できませんでした: {item['url']}")
     print(f"[article] 参考記事 {len(sources)}件: " + ", ".join(s["url"] for s in sources))
@@ -87,19 +91,26 @@ def build(cfg: dict, cand: dict, memo: str) -> dict:
         print("[article] 話題と関係ない参考記事を除外: " + ", ".join(dropped))
     needs_coding, coding_reason = facts.pop("needs_coding", False), facts.pop("coding_reason", "")
     reader_fit, fit_reason = facts.pop("reader_fit", True), facts.pop("fit_reason", "")
-    outline = writer.make_outline(cfg["genre"], facts, memo, lc, cfg.get("categories"), recent_titles())
-    body = writer.write_body(cfg["genre"], outline, facts, memo, opt, lc)
+    # 12-12〜 編集会議 → お手本つきで書く → 事実だけ校閲 → 問題のある段落だけ直す → 編集長チェック（docs/REDESIGN.md）
+    outline = writer.make_outline(cfg["genre"], facts, memo, lc, cfg.get("categories"), recent_titles(), kind, add)
+    body = writer.write_body(cfg["genre"], outline, facts, memo, opt, lc, kind, add)
     body = writer.review(body, facts, memo, lc)
     body = writer.trim_hedges(body, light)
     body, clarity = writer.clarify(body, light)
     body, sim = writer.fix_similarity(body, all_sources, opt, light)
     body = writer.tidy(body)
     body = writer.add_links(body, facts.get("official_url", ""), facts.get("download_url", ""), facts.get("tool_type", ""))
-    warnings = writer.check_rules(body, memo, opt.get("min_chars", 3000), facts.get("tool_type", ""))
+    editor = writer.editor_check(body, outline.get("takeaway", ""), lc, opt.get("editor_min", 6))         if opt.get("editor_check", True) else {"ok": True, "problems": []}
+    warnings = writer.check_rules(body, memo, opt.get("min_chars", 2500), facts.get("tool_type", ""))
+    if not editor["ok"]:
+        warnings.insert(0, "編集長チェックで不合格（" + "、".join(editor["problems"]) + "）"
+                        + (f"：{editor['comment']}" if editor.get("comment") else ""))
     if not reader_fit:
         warnings.insert(0, f"個人がすぐ使えるツールではない可能性（ボツ推奨）: {fit_reason}")
     if len(clarity["words"]) + len(clarity["sentences"]) >= 7:  # 11-12 上限を言葉3・文5にしたので15→7
         warnings.append("分かりにくい言葉・文が多かった（直したが、難しい話題の可能性）")
+    if kind == "note" and not sources[0]["url"].startswith("https://note.com/"):
+        warnings.append("元にした note を参考に入れられなかった")
     if needs_coding:
         warnings.insert(0, f"コードを書く前提の話題で、読者（非エンジニア）に合わない可能性: {coding_reason}")
     if len(sources) < 2:
@@ -113,14 +124,15 @@ def build(cfg: dict, cand: dict, memo: str) -> dict:
         "official_url": facts.get("official_url", ""), "download_url": facts.get("download_url", ""),
         "body": body, "_sources": sources, "chars": len(writer.plain(body)),
         "image_prompts": {"featured": outline.get("image_featured", ""), "body": outline.get("image_body", "")},
-        "similarity": sim, "warnings": warnings, "memo": memo, "clarity": clarity,
+        "similarity": sim, "warnings": warnings, "memo": memo, "clarity": clarity, "editor": editor, "kind": kind,
+        "plan": {k: outline.get(k) for k in ("takeaway", "angle", "key_facts", "skip", "opinion")},
         "sources": [{"title": s["title"], "url": s["url"]} for s in sources],
         "candidate": {"title": item["title"], "url": item["url"]},
     }
 
 
 # 自動公開を止めない警告（画像などの付け足しの失敗だけ。内容の問題は下書きで止める）
-SOFT_WARNINGS = ("画像（", "公式サイトの画面を", "カテゴリを設定", "分かりにくい言葉", "意見の節がない")
+SOFT_WARNINGS = ("画像（", "公式サイトの画面を", "カテゴリを設定", "分かりにくい言葉")
 
 
 def blocking(warnings: list[str]) -> list[str]:
@@ -129,8 +141,12 @@ def blocking(warnings: list[str]) -> list[str]:
 
 def message(art: dict, wp: dict | None, published: bool = False) -> str:
     lines = ["【記事を公開しました】" if published else "【下書きができました】", art["title"] + (f"（{art['category']}）" if art.get("category") else ""), "",
-             f"本文 {art['chars']}字 / 参考記事 {len(art['sources'])}件 / "
-             f"類似度 一致率{art['similarity']['ratio']:.1%}・最長{art['similarity']['longest']}字 / "
+             ("note の延長記事 / " if art.get("kind") == "note" else "")
+             + f"本文 {art['chars']}字 / 参考記事 {len(art['sources'])}件 / "
+             + (f"編集長 関係{art['editor'].get('relevant', '-')}・発見{art['editor'].get('insight', '-')}・"
+                f"絞り{art['editor'].get('focus', '-')}・読みやすさ{art['editor'].get('readable', '-')} / "
+                if art.get("editor", {}).get("relevant") is not None else "")
+             + f"類似度 一致率{art['similarity']['ratio']:.1%}・最長{art['similarity']['longest']}字 / "
              f"画像 {len(art.get('images', {}).get('media', []))}枚 / "
              + ("公式サイトの画面あり / " if art.get("page_shot") else "")
              + ("公式動画あり / " if art.get("official_video") else "")

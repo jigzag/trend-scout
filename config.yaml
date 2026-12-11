@@ -87,11 +87,23 @@ article:
   country: ""          # 検索で優先する国（空＝指定なし。海外ツールは英語の記事を探す）
   # 関連記事として使わないもの（一覧ページ・まとめ・SNS。候補の元記事には適用しない）
   exclude_domains: [b.hatena.ne.jp, news.google.com, x.com, twitter.com, youtube.com, facebook.com,
-                    instagram.com, tiktok.com, togetter.com, posfie.com]
+                    instagram.com, tiktok.com, togetter.com, posfie.com,
+                    # 12-12 まとめサイト（他の記事を言い換えただけ。12-07 の記事で参考5件中3件がこれだった）
+                    ai-tldr.dev, emergent.sh, tokenkarma.app, aitoolsclub.com, theaitrack.com, aibase.com, toolify.ai]
+  # 参考記事の種類（12-12〜 数字・料金・日付は「公式」と「報道」から取らせる）
+  official_domains: [openai.com, blog.google, deepmind.google, ai.google.dev, aistudio.google.com, anthropic.com,
+                     claude.com, about.fb.com, ai.meta.com, microsoft.com, blogs.microsoft.com, apple.com,
+                     adobe.com, canva.com, notion.com, runwayml.com, elevenlabs.io, x.ai]
+  official_sources: [Google, Google DeepMind, OpenAI]   # この RSS から来た候補は元記事が「公式」
+  news_domains: [itmedia.co.jp, theverge.com, techcrunch.com, wired.com, wired.jp, engadget.com, arstechnica.com,
+                 nikkei.com, impress.co.jp, gizmodo.jp, cnet.com, bloomberg.com, reuters.com, gigazine.net,
+                 venturebeat.com, zdnet.com, japan.zdnet.com, 9to5mac.com, 9to5google.com, theinformation.com]
   exclude_title_words: [新着エントリー, 人気エントリー, ニュースまとめ, まとめサイト, ランキング]
   auto_publish: true   # 公開まで自動（2026-10-31 KJ）。ボツ推奨・似すぎ・短すぎなど内容の警告があれば下書きで止める
-  min_chars: 2000      # 本文の目安（下限）。11-08 note人気記事は2000〜3000字で切り口1つ。網羅して長くしない
-  max_chars_body: 3500 # 本文の目安（上限）
+  min_chars: 2500      # 本文の目安（下限）。12-12 作り直しで 2000→2500（具体例・反対の見方・次にやることを入れるため）
+  max_chars_body: 4000 # 本文の目安（上限）。材料が少なければ短くてよい（水増ししない）
+  editor_check: true   # 12-12〜 公開前の編集長チェック（関係・発見・絞り・読みやすさ）。1つでも editor_min 未満か、壊れた文があれば下書きで止める
+  editor_min: 6
   # 類似度チェック（参考記事と12文字以上の一致が続く長さ・割合）
   max_run: 40          # 連続一致がこの文字数以上の段落は書き直す
   max_ratio: 0.08      # 記事全体の一致率の上限
@@ -103,6 +115,25 @@ article:
   # 細かい直し（予防線を削る・難しい言葉の言い換え・似すぎた段落の書き直し）だけ安いモデルに（2026-11-10 KJ「高いなぁ」）
   light_llm:
     openai_model: gpt-5-mini
+
+# ===== ネタ選びの2段目（12-12〜 docs/REDESIGN.md） =====
+# 採点の上位 top_n + extra 件だけ関連記事を軽く探し（Tavily 1回ずつ）、「書ける材料」「読者に関係あるか」の両方が min_vet 以上のものを残す
+planner:
+  vet: true
+  extra: 3
+  min_vet: 5
+  vet_results: 5
+
+# ===== note の延長記事（12-12〜 KJ「売れてるnoteを参考にそのnoteの延長、で記事を書くか」） =====
+# note でスキの多い直近の記事から、「その先（新しい事実・ほかの道具との比較）」を書ける題材を1つ選び、候補の3番目に入れる。
+# 合うものが無い日はニュースだけ。note の中身は言い換えて書かない（リンク付きで紹介して、その先を書く）
+note_extend:
+  enabled: true
+  queries: [ChatGPT, Claude, Gemini, 生成AI 仕事, AI 活用, Copilot, NotebookLM]
+  days: 90          # 直近何日の記事から選ぶか（スキ順だと数年前の記事が上に来るため）
+  min_likes: 100
+  per_query: 200    # 1つの検索語で見る件数（40件ずつ。12-12 120件では直近の候補が10件しか残らなかった）
+  max_notes: 30     # AI に見せる件数
 
 # ===== 今週の新着AIツールまとめ（全自動・毎週日曜の朝。python roundup.py） =====
 roundup:
