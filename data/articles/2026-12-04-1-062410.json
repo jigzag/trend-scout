@@ -1,0 +1,71 @@
+{
+  "title": "Netflixの「GlowNet」は画質を上げるだけじゃない。映像を作り直せる素材にする話",
+  "slug": "netflix-glownet-editable-hdr-video",
+  "excerpt": "Netflixが開発したGlowNetは、古い映像やAI生成素材を4K・HDRの制作素材に変えるAIです。鮮明さだけでなく、後から色や明るさを調整しやすくする仕組みと、プロの評価、日本での利用状況を紹介します。",
+  "category": "動画生成",
+  "tool_type": "feature",
+  "official_url": "",
+  "download_url": "",
+  "chars": 2010,
+  "image_prompts": {
+    "featured": "Illustrate a faded film frame gradually transforming into a richly lit cinematic scene, with a subtle sense of creative possibilities. No text, logos, real people, or application screens.",
+    "body": "Illustrate a video creator working with old footage and a colorful cinematic image in a cozy editing workspace. Use abstract visual elements rather than interface screens, and include no text, logos, or real people."
+  },
+  "similarity": {
+    "ratio": 0.05,
+    "longest": 25,
+    "ok": true
+  },
+  "warnings": [
+    "個人がすぐ使えるツールではない可能性（ボツ推奨）: GlowNetは映像制作の後工程向けで、現在はNetflixが管理する一部の制作プロジェクトに利用が限られる。",
+    "分かりにくい言葉・文が多かった（直したが、難しい話題の可能性）"
+  ],
+  "memo": "",
+  "clarity": {
+    "words": [
+      "ACES2065-1",
+      "HDR",
+      "ダイナミックレンジ"
+    ],
+    "sentences": [
+      "出力は、シーンの光を基準とするACES2065-1形式に対応します。",
+      "ACESは映画制作で使われるカラー管理規格で、合成や色調整の後にSDRやHDRなどの表示形式へ変換できます。",
+      "Structure Engineは、圧縮によるノイズを取り除き、映像を4Kに拡大します。",
+      "色は変えずに、8bitから16bitへの変換も行います。",
+      "GlowNetで処理した素材は、比較対象の中で使用を断念する割合が最も低く、見本の色調に到達できる回数も多い結果でした。"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Netflixが低品質な映像を映画制作レベルの4K・16bit HDR映像に変換するAI「GlowNet」を開発",
+      "url": "https://gigazine.net/news/20261203-netflix-glownet/"
+    },
+    {
+      "title": "GlowNet da Netflix: IA refaz vídeo comprimido em HDR",
+      "url": "https://antihype.com.br/c/ia/glownet-netflix-ia-video-comprimido-hdr"
+    }
+  ],
+  "candidate": {
+    "title": "Netflixが低品質な映像を映画制作レベルの4K・16bit HDR映像に変換するAI「GlowNet」を開発",
+    "url": "https://gigazine.net/news/20261203-netflix-glownet/"
+  },
+  "affiliates": [
+    "ココナラ"
+  ],
+  "images": {
+    "featured": 124,
+    "media": [
+      124,
+      125
+    ]
+  },
+  "held": true,
+  "wordpress": {
+    "id": 126,
+    "link": "https://nocode-ai.net/?p=126",
+    "edit_url": "https://nocode-ai.net/wp-admin/post.php?post=126&action=edit"
+  },
+  "published": false,
+  "model": "gpt-6.1-terra",
+  "created_at": "2026-12-04T06:24:11+09:00"
+}

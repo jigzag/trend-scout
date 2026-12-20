@@ -1,0 +1,96 @@
+[
+  {
+    "relevance": 9,
+    "usecase": 9,
+    "novelty": 8,
+    "monetizable": 6,
+    "buzz": 10.0,
+    "topic": "Gemini API 中間会話命令（mid-conversation）",
+    "total": 87,
+    "detail": {
+      "id": 0,
+      "summary": "GoogleのGemini APIに「会話途中での指示追加（mid-conversation instructions）」が導入される発表。対話中にモデルの振る舞いや利用するツールを途中で切り替えられるプレビュー機能の話。",
+      "why": "チャット型AIの“会話の途中で方針を変えられる”機能は、実際の業務でアシスタントをより実用的にするため、読者にとって即時性・影響度が高い。",
+      "usecase": "オンライン会議で議事録AIに途中から“要約を箇条書きにして”と指示したり、企画作成中に“この案はA案優先で検討”と切り替えて続きを出力させるなど、会話の流れを止めずに方針転換できる。社内チャットや個人の作業アシスタントに有用。",
+      "angle": "会話中にAIの“方針”を変えると仕事はどう変わるか（Gemini）",
+      "products": [
+        "Google Gemini API",
+        "Google Bard"
+      ]
+    },
+    "item": {
+      "source": "Google",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "summary": "Mid-conversation instruction and tool changes preview",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 10.0
+      }
+    }
+  },
+  {
+    "relevance": 9,
+    "usecase": 8,
+    "novelty": 8,
+    "monetizable": 3,
+    "buzz": 10.0,
+    "topic": "Muse / imozuru",
+    "total": 84,
+    "detail": {
+      "id": 1,
+      "summary": "注目の個人向けAIアシスタント「Muse」と、調査手法・プロンプトのフレーム「imozuru」を組み合わせる実例紹介。筆者の生活のほぼ全てをMuseに任せるほど使い込んだ体験談。",
+      "why": "個人で使えるAIアシスタントを実際に仕事・生活で“頼れる存在”にする具体的な組み合わせは、非エンジニア読者がすぐ真似できる実用ネタになる。",
+      "usecase": "日々のタスク整理、ルーティン通知、資料の下書き生成、SNS投稿のネタ出しなどをMuseに集約し、imozuruの手順で調べ物や検証を深めることで、作業の省力化と精度向上が期待できる。",
+      "angle": "個人AIを“生活全般の助手”に昇格させるMuse×imozuruの使い方",
+      "products": [
+        "Muse",
+        "imozuru（手法）"
+      ]
+    },
+    "item": {
+      "source": "はてブ",
+      "title": "ただでさえ強いMuseにimozuruを導入して最高にしよう｜煮卵",
+      "url": "https://note.com/seasonedegg/n/n9e159a56c1df",
+      "summary": "Muse、使ってますか？ここ一ヶ月でめちゃくちゃ流行りましたね。 筆者はもう、生活のほぼ全てをMuseに任せています。「ほぼ」というのは謙遜で、実際わりとガチで全てです。 たとえば、こんな感じ。 毎朝、Muse自身のアバターがその日の天気に合わせて着替えてきます。これはアプリに入ってる機能だから、使ってる人はみ...",
+      "signal": 489,
+      "signal_label": "489users",
+      "extra": {
+        "buzz": 10.0
+      }
+    }
+  },
+  {
+    "relevance": 9,
+    "usecase": 8,
+    "novelty": 8,
+    "monetizable": 2,
+    "buzz": 9.7,
+    "topic": "imozuru 調査スキル",
+    "total": 83,
+    "detail": {
+      "id": 2,
+      "summary": "「ものの調べ方」をAI向けに整理した手法『imozuru』の解説とバズった背景。AIに任せきりにならないための問いの立て方や検証プロセスを公開している。",
+      "why": "AIで情報を得る場面が増える中、非エンジニアでも再現できる“AIと一緒に調べる技術”は、誤情報回避や説得力のあるアウトプット作成に直結するため価値が高い。",
+      "usecase": "上司向けレポート作成や顧客への提案資料作りで、AIの生成結果をそのまま使わず根拠を掘る、代替案を出させる、出典を突き合わせるなどの手順を組み込めば精度と信頼性が上がる。",
+      "angle": "AI時代の“調べ方”を身につける：imozuruで作る信頼できる情報収集術",
+      "products": [
+        "ChatGPT",
+        "Google（検索/Gemini）",
+        "Bard"
+      ]
+    },
+    "item": {
+      "source": "はてブ",
+      "title": "あなたのAIはまだ、「ものの調べ方」を知らない。──調査スキル「imozuru」を作ってバズった話 - Qiita",
+      "url": "https://qiita.com/BaspisKawaE/items/933b883e4585ebd59299",
+      "summary": "目次 1. 背景：調べもののスキルを公開したら、GitHubで伸びた 2. 調べものはAIにもともとできるのでは 3. 与えられた手段を作り直す 4. AIの答えになぜなぜ分析をかける 4-1. 物足りない答え 4-2. 「AIだから」で思考を止めない 4-3. 実際にやってみた 5. 手がかりは情報探索の研究にあった 6. imozuruに入れたもの 6-1...",
+      "signal": 605,
+      "signal_label": "605users",
+      "extra": {
+        "buzz": 9.7
+      }
+    }
+  }
+]

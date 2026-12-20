@@ -1,0 +1,99 @@
+[
+  {
+    "relevance": 9,
+    "usecase": 9,
+    "novelty": 9,
+    "monetizable": 7,
+    "buzz": 3.3,
+    "topic": "Netflix GlowNet（映像アップスケール）",
+    "total": 78,
+    "detail": {
+      "id": 0,
+      "summary": "Netflixが低品質な映像を映画制作レベルの4K・16bit HDR素材に変換するAIモデル「GlowNet」を開発。圧縮ノイズ除去、アップスケール、色域・ダイナミックレンジ拡張を一括で行える点が特徴。",
+      "why": "映像素材の品質向上は個人の動画制作や古いアーカイブ活用に直結するため、読者にとって即効性のある“驚き”と実務上の価値がある話題。",
+      "usecase": "古いスマホ撮影やネット配信の素材を高品質化して、YouTubeや企業用プロモ動画の見映えを劇的に改善できる。アーカイブ映像を社内資料やSNS用クリップに再利用する際の画質問題を解消する場面で役立つ。",
+      "angle": "低画質動画を映画級に変えるNetflix技術の衝撃",
+      "products": [
+        "Netflix（GlowNet関連研究）",
+        "Topaz Video AI",
+        "Runway"
+      ]
+    },
+    "item": {
+      "source": "はてブ",
+      "title": "Netflixが低品質な映像を映画制作レベルの4K・16bit HDR映像に変換するAI「GlowNet」を開発",
+      "url": "https://gigazine.net/news/20261203-netflix-glownet/",
+      "summary": "Netflixが、低品質な画像や映像を映画制作に利用できる高品質なHDR素材に変換するAIモデル「GlowNet」を開発しました。GlowNetは圧縮によって生じたノイズの除去や4Kへのアップスケーリング、8bitから16bitへの変換、ダイナミックレンジと色域の拡張を一括で実行できるもので、すでに一部の映像制作現場で試験導入が進め...",
+      "signal": 15,
+      "signal_label": "15users",
+      "extra": {
+        "buzz": 3.3
+      }
+    }
+  },
+  {
+    "relevance": 9,
+    "usecase": 9,
+    "novelty": 8,
+    "monetizable": 7,
+    "buzz": 5.0,
+    "topic": "Dark Studio（AIで動画編集エージェント化）",
+    "total": 78,
+    "detail": {
+      "id": 1,
+      "summary": "Dark StudioはAIエージェントを「熟練の映像編集者」に変換することを掲げるサービス。指示を与えるとカット編集やカラー修正、テロップ入れなどを自動化するワークフローを提供する。",
+      "why": "動画制作を外注せずに短時間で仕上げたい非エンジニアの読者にとって、編集工数を大幅に減らす実用的な解決策だから。",
+      "usecase": "社内説明動画、SNS短尺、講座動画の編集を外注せず内製で回したい個人事業主や副業クリエイターが、定型編集（イントロ/アウトロ挿入・テロップ自動生成・BGM調整）を自動化する場面で便利。",
+      "angle": "AIが“編集者”になる時代──動画制作の負担を劇的に削減",
+      "products": [
+        "Dark Studio",
+        "Runway",
+        "Descript",
+        "CapCut"
+      ]
+    },
+    "item": {
+      "source": "ProductHunt",
+      "title": "Dark Studio",
+      "url": "https://www.producthunt.com/products/dark-studio",
+      "summary": "Turns AI agents into skilled video editors Discussion | Link",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 5.0
+      }
+    }
+  },
+  {
+    "relevance": 8,
+    "usecase": 7,
+    "novelty": 7,
+    "monetizable": 4,
+    "buzz": 9.7,
+    "topic": "Muse (自律エージェント)",
+    "total": 76,
+    "detail": {
+      "id": 2,
+      "summary": "Museに関する個人ブログ記事。Museは自律型AIエージェントで、サイト巡回・定期更新・簡易保守などを自動で行える点に注目が集まっている。放置サイトの管理や定期情報収集に向くとの視点。",
+      "why": "非エンジニアでも運用負荷を下げられる“ほったらかし運用”の現実解として共感を呼びやすく、すぐに試せる実例を紹介しやすいから。",
+      "usecase": "サイドビジネスのランディングページ、個人ブログ、会員向けコンテンツの定期更新やリンク切れチェック、簡単なFAQ更新などを自動化して運営コストを下げる場面で使える。",
+      "angle": "放置サイトの悩みを解消するMuseの実用アイデア",
+      "products": [
+        "Muse",
+        "UptimeRobot",
+        "Make（旧Integromat）"
+      ]
+    },
+    "item": {
+      "source": "はてブ",
+      "title": "放置サイトはMuseにまかせよう - ぼくはまちちゃん！",
+      "url": "https://blog.hamachiya.jp/entry/muse",
+      "summary": "こんにちはこんにちは！！ Muse、流行ってますね！ 時代は自律型AIエージェント…？ Xとかで見かけるMuseの活用例だと、サイト巡回や、ニュースや市況のチェックみたいな定期実行に使っている人が多いみたいなんですが、 たぶんMuseが真価を発揮する分野の1つは、サーバー的なものの管理だと思うんですよね。 ほら、こう...",
+      "signal": 88,
+      "signal_label": "88users",
+      "extra": {
+        "buzz": 9.7
+      }
+    }
+  }
+]
