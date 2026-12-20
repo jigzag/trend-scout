@@ -30,7 +30,7 @@
 | 手動実行 | Actions → daily-trend-scout → Run workflow（mode: `run` / `test-line`） |
 | 記事生成 | Actions → write-article → Run workflow（候補番号・メモ・日付）。`repository_dispatch`（type `write-article`）でも起動できる |
 | 言語 | Python 3.12、依存は `requests` と `PyYAML` のみ |
-| AI | OpenAI `gpt-5-mini`（`config.yaml` の `llm.provider` で anthropic に切り替え可能） |
+| AI | OpenAI `gpt-6-luna`（12-20 〜。gpt-5-mini は 12-11 で提供終了）（`config.yaml` の `llm.provider` で anthropic に切り替え可能） |
 | 通知 | LINE Messaging API の push（LINE Notify は2025年3月に終了済み）。無料枠は月200通 |
 | 永続化 | `data/` をワークフローがコミットして保存する（毎日コミットされるので、60日無活動でcronが止まる問題も回避できる） |
 

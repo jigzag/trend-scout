@@ -102,7 +102,7 @@ article:
     openai_reasoning_effort: medium
   # 細かい直し（予防線を削る・難しい言葉の言い換え・似すぎた段落の書き直し）だけ安いモデルに（2026-11-10 KJ「高いなぁ」）
   light_llm:
-    openai_model: gpt-5-mini
+    openai_model: gpt-6-luna   # 12-20 gpt-5-mini が 12-11 で提供終了。公式の後継のうち安い方（入力$0.10・出力$0.50 per 1M。gpt-5-mini より安い）
 
 # ===== 今週の新着AIツールまとめ（全自動・毎週日曜の朝。python roundup.py） =====
 roundup:
@@ -130,4 +130,4 @@ image:
 llm:
   provider: openai
   anthropic_model: claude-sonnet-4-5
-  openai_model: gpt-5-mini
+  openai_model: gpt-6-luna   # 12-20 gpt-5-mini が 12-11 で提供終了（OpenAI deprecations）→ 後継の安い方。採点と細かい直し用
