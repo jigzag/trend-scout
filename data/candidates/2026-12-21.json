@@ -1,0 +1,92 @@
+[
+  {
+    "relevance": 8,
+    "usecase": 9,
+    "novelty": 8,
+    "monetizable": 7,
+    "buzz": 8.0,
+    "topic": "GPT-Live-1.2映像対話",
+    "total": 81,
+    "detail": {
+      "id": 0,
+      "summary": "ChatGPTで、カメラ映像を見せながらAIとリアルタイムに会話できる機能が登場しました。映像を見ている間も会話が続き、目の前の状況に合わせた回答を得られます。",
+      "why": "文章や画像をアップロードして質問するだけだったAIとのやり取りが、現場を映しながら相談する形に変わる可能性があり、仕事での使い道を想像しやすい話題です。",
+      "usecase": "商品の配置や資料の見え方をスマホで映し、「どこを直せば伝わりやすい？」と相談できます。手順書を読むのが難しい作業でも、画面や道具を見せながら次の手順を聞けそうです。",
+      "angle": "ChatGPTにカメラを見せて相談。仕事の現場はどう変わる？",
+      "products": [
+        "ChatGPT"
+      ]
+    },
+    "item": {
+      "source": "OpenAI",
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 8.0
+      }
+    }
+  },
+  {
+    "relevance": 8,
+    "usecase": 8,
+    "novelty": 8,
+    "monetizable": 6,
+    "buzz": 8.0,
+    "topic": "Lyria 4音楽共同制作",
+    "total": 79,
+    "detail": {
+      "id": 1,
+      "summary": "Google DeepMindの「Lyria 4」は、AIによる音楽生成を、利用者とAIが一緒に作り上げる「共同制作」へ進化させる取り組みです。",
+      "why": "音楽を一度生成して終わりではなく、イメージを伝えながら仕上げる形になれば、動画やSNS用の音作りが身近になるかもしれません。",
+      "usecase": "商品紹介動画やSNS投稿に合わせて、雰囲気や長さを相談しながらBGMを作る使い方が考えられます。日本での提供状況や利用条件を確認しつつ、既存の音楽生成ツールとの違いも紹介できます。",
+      "angle": "AI音楽は「生成」から共同制作へ。Lyria 4で何が変わる？",
+      "products": [
+        "Google AI Ultra"
+      ]
+    },
+    "item": {
+      "source": "Google DeepMind",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "summary": "",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 8.0
+      }
+    }
+  },
+  {
+    "relevance": 8,
+    "usecase": 9,
+    "novelty": 8,
+    "monetizable": 7,
+    "buzz": 5.5,
+    "topic": "ChatGPTライブ映像対話",
+    "total": 76,
+    "detail": {
+      "id": 2,
+      "summary": "OpenAIがChatGPTにライブ動画で会話する機能を追加したというニュースです。スマートフォンのカメラで周囲を映すと、ChatGPTが見えているものについて答えられます。",
+      "why": "目の前の物や状況をそのまま見せて質問できるため、AIの使い方が画面の中から日常の現場へ広がる変化を伝えられます。",
+      "usecase": "出先で機器の表示や商品の状態を映し、確認したいことを音声で質問できます。資料作りでは、撮影した掲示物や手書きメモを見せて、要点の整理を頼む使い方も考えられます。",
+      "angle": "ChatGPTのライブ動画会話、スマホで見せて何を頼める？",
+      "products": [
+        "ChatGPT"
+      ]
+    },
+    "item": {
+      "source": "TechCrunch",
+      "title": "OpenAI adds live video chat to ChatGPT",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "summary": "This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 5.5
+      }
+    }
+  }
+]
