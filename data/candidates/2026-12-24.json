@@ -1,0 +1,92 @@
+[
+  {
+    "relevance": 8,
+    "usecase": 8,
+    "novelty": 8,
+    "monetizable": 4,
+    "buzz": 10.0,
+    "topic": "OpenAI編集可能アニメーション",
+    "total": 82,
+    "detail": {
+      "id": 0,
+      "summary": "OpenAIが、アーティスト向けにAIでアニメーションを作成・調整し、あとから編集できる仕組みを紹介しています。現時点では、誰でもすぐ使える一般向けツールというより、制作の未来を示すプレビューです。",
+      "why": "AI動画が「生成して終わり」ではなく、細部を直せる制作物へ近づく変化を、使える時期への期待も含めて紹介できます。",
+      "usecase": "将来的には、商品紹介やSNS投稿用の短いアニメーションを作り、動きや見せ方を後から調整する用途が考えられます。ただし、現時点で一般の読者がすぐ利用できる機能かは確認が必要です。",
+      "angle": "AIアニメは「作って終わり」から編集できる時代へ",
+      "products": [
+        "OpenAI"
+      ]
+    },
+    "item": {
+      "source": "OpenAI",
+      "title": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds",
+      "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 10.0
+      }
+    }
+  },
+  {
+    "relevance": 8,
+    "usecase": 8,
+    "novelty": 7,
+    "monetizable": 4,
+    "buzz": 8.0,
+    "topic": "Ideogram Layerize",
+    "total": 74,
+    "detail": {
+      "id": 1,
+      "summary": "Ideogram 4.6 Layerizeは、1枚の画像を、文字を含めて編集可能なレイヤーに分ける機能として紹介されています。完成画像の一部をあとから直しやすくする発想が特徴です。",
+      "why": "画像生成後の文字や配置の修正を楽にできる可能性があり、デザイン作業に不慣れな人にも変化が伝わりやすい話題です。",
+      "usecase": "SNS告知画像やイベント用バナーの文字・背景・素材を分けて調整できれば、修正依頼への対応やサイズ違いの展開がしやすくなります。",
+      "angle": "画像を一枚絵で終わらせない、Ideogramのレイヤー化",
+      "products": [
+        "Ideogram"
+      ]
+    },
+    "item": {
+      "source": "ProductHunt",
+      "title": "Ideogram 4.6 Layerize",
+      "url": "https://www.producthunt.com/products/ideogram",
+      "summary": "Turn any flat image into editable layers, text included Discussion | Link",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 8.0
+      }
+    }
+  },
+  {
+    "relevance": 8,
+    "usecase": 8,
+    "novelty": 7,
+    "monetizable": 4,
+    "buzz": 7.0,
+    "topic": "edie AI動画編集",
+    "total": 72,
+    "detail": {
+      "id": 2,
+      "summary": "edieは、動画の編集内容を言葉で指示して作業できる、エージェント型の動画編集ツールとして紹介されています。タイムラインを細かく操作する代わりに、やりたい編集を説明する使い方が特徴です。",
+      "why": "動画編集のハードルを下げる可能性があり、編集操作に慣れていない人がどこまで任せられるのかを具体的に掘り下げられます。",
+      "usecase": "インタビュー動画から不要な間を削る、説明動画の構成を整えるといった作業を、文章で頼める可能性があります。対応する動画形式や日本語指示の精度は、利用前に確認したいポイントです。",
+      "angle": "動画編集を言葉で頼める？edieで変わる作業",
+      "products": [
+        "edie"
+      ]
+    },
+    "item": {
+      "source": "ProductHunt",
+      "title": "edie",
+      "url": "https://www.producthunt.com/products/edie",
+      "summary": "Agentic video editor. Edit videos by just describing. Discussion | Link",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 7.0
+      }
+    }
+  }
+]
