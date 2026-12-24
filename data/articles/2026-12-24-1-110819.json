@@ -1,0 +1,67 @@
+{
+  "title": "GPT-Adaのアニメ制作、完成後も「中身」を直せるってどういうこと？",
+  "slug": "gpt-ada-editable-animation",
+  "excerpt": "OpenAIが公開したGPT-Adaによるアニメ制作のプレビュー。キャラクターや照明を後から調整できる仕組みや、3D世界のゲームへの転用例を紹介します。日本での利用や一般向け提供についても整理します。",
+  "category": "動画生成",
+  "tool_type": "feature",
+  "official_url": "",
+  "download_url": "",
+  "chars": 1952,
+  "image_prompts": {
+    "featured": "Illustrate a colorful animated scene as a miniature 3D film set, with a character, scenery, lights and camera as distinct movable elements. No text, logos, real application screens or real people.",
+    "body": "Illustrate a fictional animator adjusting the lighting and the timing of a character's smile on a stylized 3D set, with a red scarf flowing nearby. No text, logos, real application screens or real people."
+  },
+  "similarity": {
+    "ratio": 0.001,
+    "longest": 13,
+    "ok": true
+  },
+  "warnings": [
+    "個人がすぐ使えるツールではない可能性（ボツ推奨）: 早期アクセスは選ばれた企業や研究機関が対象で、個人が登録して使えるという案内はない。",
+    "分かりにくい言葉・文が多かった（直したが、難しい話題の可能性）",
+    "話題に関係する参考記事が1件だけ。事実が少ないので内容を確認してください"
+  ],
+  "memo": "",
+  "clarity": {
+    "words": [
+      "物理シミュレーション",
+      "表面張力",
+      "解像度"
+    ],
+    "sentences": [
+      "小さな水滴の動きにも、細かい計算が使われているわけです。",
+      "こうした動きは、キャラクターの表情ほど目立たなくても、場面の雰囲気を支える部分です。",
+      "スカーフや水の動きに注目して見ると、完成映像の裏側にある制作の細かさが伝わってきます。",
+      "作られた世界の使い道が、映像を見ることだけに限らない例です。"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Animating worlds",
+      "url": "https://openai.com/index/animating-worlds"
+    }
+  ],
+  "candidate": {
+    "title": "Animating worlds",
+    "url": "https://openai.com/index/animating-worlds"
+  },
+  "affiliates": [
+    "ココナラ"
+  ],
+  "images": {
+    "featured": 142,
+    "media": [
+      142,
+      143
+    ]
+  },
+  "held": true,
+  "wordpress": {
+    "id": 144,
+    "link": "https://nocode-ai.net/?p=144",
+    "edit_url": "https://nocode-ai.net/wp-admin/post.php?post=144&action=edit"
+  },
+  "published": false,
+  "model": "gpt-6.1-terra",
+  "created_at": "2026-12-24T11:08:21+09:00"
+}
