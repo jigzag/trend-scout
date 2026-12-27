@@ -1,0 +1,53 @@
+{
+  "title": "今週の新着AIツール4選：ライブ映像の会話から音楽編集まで",
+  "slug": "weekly-ai-tools-20261227",
+  "excerpt": "ChatGPTのライブ映像、曲の一部分を編集できるLyria 4、画像をレイヤーに分けるLayerize、言葉で動画を編集するedieを紹介。制作や日々の作業で役立つポイントをまとめました。",
+  "tools": [
+    "ChatGPT のライブ映像",
+    "Lyria 4",
+    "IdeogramのLayerize",
+    "edie"
+  ],
+  "warnings": [],
+  "similarity": {
+    "ratio": 0.013,
+    "longest": 25,
+    "ok": true
+  },
+  "clarity": {
+    "words": [
+      "SVGレイヤー",
+      "AIクレジット"
+    ],
+    "sentences": [
+      "注目したいのは、文字がフォントを合わせたSVGレイヤーとして返されるところです。",
+      "Mac、iPhone、iPad、Android 10以降に対応し、無料プランは月50 AIクレジット付きです。"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Introducing GPT-Live-1.2 with full-duplex video",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2"
+    },
+    {
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+    },
+    {
+      "title": "Ideogram 4.6 Layerize",
+      "url": "https://www.producthunt.com/products/ideogram"
+    },
+    {
+      "title": "edie",
+      "url": "https://www.producthunt.com/products/edie"
+    }
+  ],
+  "affiliates": [],
+  "wordpress": {
+    "id": 146,
+    "link": "https://nocode-ai.net/weekly-ai-tools-20261227/",
+    "edit_url": "https://nocode-ai.net/wp-admin/post.php?post=146&action=edit"
+  },
+  "published": true,
+  "created_at": "2026-12-27T11:21:14+09:00"
+}
