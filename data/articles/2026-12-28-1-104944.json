@@ -1,0 +1,73 @@
+{
+  "title": "Canvaの新Dream Lab、AIの作り比べから仕上げまで一か所に",
+  "slug": "canva-dream-lab-ai-compare-and-create",
+  "excerpt": "Canvaの新しいDream Labは、画像・動画・音声のAIモデルを15以上搭載。同じ案の生成結果を比べ、そのまま編集・公開できます。以前との違いや料金、日本での利用について紹介します。",
+  "category": "画像生成・デザイン",
+  "tool_type": "feature",
+  "official_url": "https://www.canva.com/",
+  "download_url": "",
+  "chars": 1499,
+  "image_prompts": {
+    "featured": "An editorial illustration of several distinct image and video concepts flowing into one creative workspace, represented by a single large canvas. No text, logos, real app screens, or real people.",
+    "body": "An illustration of a person choosing between several generated visual concepts while preparing a short social video on a laptop. Use a generic interface with no text, logos, real app screens, or real people."
+  },
+  "similarity": {
+    "ratio": 0.047,
+    "longest": 29,
+    "ok": true
+  },
+  "warnings": [
+    "本文が短い（1499字）"
+  ],
+  "memo": "",
+  "clarity": {
+    "words": [
+      "解像度",
+      "縦横比",
+      "ライブラリ"
+    ],
+    "sentences": [
+      "保存された設定は、再利用したり、次の生成の参考にしたりすることもできます。",
+      "気に入った方向性を、次の案を考えるための出発点にできそうです。"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Introducing the new Dream Lab: Your favorite models, now on Canva",
+      "url": "https://www.canva.com/newsroom/news/dream-lab-video-generation"
+    },
+    {
+      "title": "Canva、新しい「Dream Lab」を公開、動画も作れる制作スタジオに｜AB通信",
+      "url": "https://markenote.jp/article/12995"
+    },
+    {
+      "title": "Canva DreamLab - AI Tool Review & Information",
+      "url": "https://forwardfuture.com/tools/details/canva-dreamlab"
+    }
+  ],
+  "candidate": {
+    "title": "Canva Dream Lab",
+    "url": "https://www.producthunt.com/products/canva"
+  },
+  "page_shot": "https://www.canva.com/",
+  "affiliates": [
+    "ココナラ"
+  ],
+  "images": {
+    "featured": 147,
+    "media": [
+      147,
+      148,
+      149
+    ]
+  },
+  "held": true,
+  "wordpress": {
+    "id": 150,
+    "link": "https://nocode-ai.net/?p=150",
+    "edit_url": "https://nocode-ai.net/wp-admin/post.php?post=150&action=edit"
+  },
+  "published": false,
+  "model": "gpt-6.1-terra",
+  "created_at": "2026-12-28T10:49:45+09:00"
+}
