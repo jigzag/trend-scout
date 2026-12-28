@@ -1,0 +1,92 @@
+[
+  {
+    "relevance": 9,
+    "usecase": 9,
+    "novelty": 7,
+    "monetizable": 8,
+    "buzz": 5.0,
+    "topic": "Canva Dream Lab",
+    "total": 74,
+    "detail": {
+      "id": 0,
+      "summary": "Canva Dream Labは、CanvaのAI制作機能をまとめ直したスタジオです。画像・動画・音声の制作に対応すると紹介されています。",
+      "why": "画像だけでなく動画や音声まで、普段使う制作ツールの中でAIに頼める範囲が広がる点を紹介できます。",
+      "usecase": "SNS投稿用の画像や短い動画、告知用の素材づくりに使えそうです。制作に慣れていない人でも、Canva上で素材を作ってデザインに組み込む流れを試せます。",
+      "angle": "CanvaのAI制作はどこまで広がった？画像・動画・音声の新スタジオ",
+      "products": [
+        "Canva"
+      ]
+    },
+    "item": {
+      "source": "ProductHunt",
+      "title": "Canva Dream Lab",
+      "url": "https://www.producthunt.com/products/canva",
+      "summary": "Canva's rebuilt AI studio for image, video and audio Discussion | Link",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 5.0
+      }
+    }
+  },
+  {
+    "relevance": 8,
+    "usecase": 8,
+    "novelty": 6,
+    "monetizable": 8,
+    "buzz": 8.0,
+    "topic": "ElevenLabs Voice Design v4",
+    "total": 73,
+    "detail": {
+      "id": 1,
+      "summary": "ElevenLabs Voice Design v4は、声の特徴を文章で指定してAI音声を作る機能です。声優やナレーターを探さず、イメージに合う声を作れるのが特徴です。",
+      "why": "声の高さや雰囲気を言葉で伝えて音声にできるため、ナレーション制作の手間がどう変わるかを具体的に紹介できます。",
+      "usecase": "解説動画や商品紹介のナレーション、社内向け説明資料の音声化などに活用できます。たとえば「落ち着いた明るい声」のように希望を文章で伝え、用途に合う声を探せます。",
+      "angle": "声のイメージを文章で指定。AIナレーション作りはどう変わる？",
+      "products": [
+        "ElevenLabs"
+      ]
+    },
+    "item": {
+      "source": "ProductHunt",
+      "title": "ElevenLabs Voice Design v4",
+      "url": "https://www.producthunt.com/products/elevenlabs",
+      "summary": "Create realistic AI voices from a simple text description Discussion | Link",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 8.0
+      }
+    }
+  },
+  {
+    "relevance": 9,
+    "usecase": 9,
+    "novelty": 8,
+    "monetizable": 8,
+    "buzz": 2.0,
+    "topic": "Google Flow Agent",
+    "total": 72,
+    "detail": {
+      "id": 2,
+      "summary": "Google Flow Agentは、チャットで指示し、音声と音楽を含む最長60秒の動画を作るサービスとして紹介されています。短い動画づくりを、複数の制作工程を行き来せず進められる可能性があります。",
+      "why": "動画・音声・音楽をまとめて作れるという触れ込みは、動画制作に慣れていない読者にも変化が伝わりやすい話題です。",
+      "usecase": "商品の紹介やイベント告知、SNS向けの短い説明動画のたたき台づくりに使えそうです。公開前には、生成内容や利用条件を確認し、必要に応じて編集する前提で紹介できます。",
+      "angle": "チャットから音声・音楽付き動画へ。Google Flow Agentの新しさ",
+      "products": [
+        "Google Flow"
+      ]
+    },
+    "item": {
+      "source": "ProductHunt",
+      "title": "Google Flow Agent",
+      "url": "https://www.producthunt.com/products/google-flow",
+      "summary": "Make a 60-second video with voice and music in one chat Discussion | Link",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 2.0
+      }
+    }
+  }
+]
