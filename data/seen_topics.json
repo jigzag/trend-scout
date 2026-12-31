@@ -1,7 +1,4 @@
 {
- "aiで提案書作成": "2026-11-30",
- "voicecursor": "2026-11-30",
- "contentinforagents": "2026-11-30",
  "netflixglownet映像アップスケール": "2026-12-04",
  "darkstudioaiで動画編集エージェント化": "2026-12-04",
  "muse自律エージェント": "2026-12-04",
@@ -19,5 +16,8 @@
  "edieai動画編集": "2026-12-24",
  "canvadreamlab": "2026-12-28",
  "elevenlabsvoicedesignv4": "2026-12-28",
- "googleflowagent": "2026-12-28"
+ "googleflowagent": "2026-12-28",
+ "secondbrainvoicepad": "2026-12-31",
+ "googleflowのクリエイティブエージェント": "2026-12-31",
+ "claude3dbuilds": "2026-12-31"
 }

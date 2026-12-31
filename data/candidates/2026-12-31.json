@@ -1,0 +1,93 @@
+[
+  {
+    "relevance": 7,
+    "usecase": 8,
+    "novelty": 7,
+    "monetizable": 6,
+    "buzz": 10.0,
+    "topic": "SecondBrain VoicePad",
+    "total": 77,
+    "detail": {
+      "id": 0,
+      "summary": "Gensparkのサービスと連携する、5つのボタンとマイクを備えた「SecondBrain VoicePad」の試用記事です。音声でAIに作業を頼む、選択した英文を翻訳する、会議を議事録にするといった機能が紹介されています。",
+      "why": "PCでAIを使う際の「画面を開いて入力する」手間を、専用デバイスでどこまで減らせるのかを具体的に考えられる話題です。",
+      "usecase": "資料作成中に思いついた指示を声でAIに伝えたり、英文メールを選択してその場で翻訳したりできます。オンライン会議の議事録づくりにも使えそうです。",
+      "angle": "PCでAIに頼む手間は減る？声とボタンで変わる作業",
+      "products": [
+        "Genspark",
+        "SecondBrain VoicePad"
+      ]
+    },
+    "item": {
+      "source": "ITmedia AI+",
+      "title": "PC作業でAIを開いて打ち込む手間、ボタンと声で減らせるか　Gensparkの新デバイスを試す",
+      "url": "https://www.itmedia.co.jp/news/article/2612/31/2000004474/",
+      "summary": "スマホなら口元に寄せるだけの音声入力も、PCではそうもいかない。そこで欲しくなるのが、5つのボタンとマイクを備えた「SecondBrain VoicePad」だ。声でAIに仕事を頼み、選んだ英文をその場で訳し、会議も議事録にする。便利な機能が多すぎて、今度はボタンが足りない。発売前のサンプルを、背後で動く「Genspark」のサービスごと試した。",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 10.0
+      }
+    }
+  },
+  {
+    "relevance": 7,
+    "usecase": 7,
+    "novelty": 7,
+    "monetizable": 5,
+    "buzz": 1.0,
+    "topic": "Google Flowのクリエイティブエージェント",
+    "total": 57,
+    "detail": {
+      "id": 1,
+      "summary": "Google Flowのクリエイティブエージェントのプレビューが紹介されています。映像制作のアイデア出しや制作の進行を、AIが支援する機能の発表です。",
+      "why": "動画制作にAIがどう関わるのかを知るきっかけになり、個人の発信や小さな仕事での活用を考えられる話題です。",
+      "usecase": "SNS用の短い動画や商品の紹介映像を作る際、企画や映像づくりの作業をAIに支援してもらう使い方が考えられます。プレビュー段階のため、日本での提供時期や利用条件は記事で確認して伝える必要があります。",
+      "angle": "Google Flowの新AIは動画づくりをどう変える？",
+      "products": [
+        "Google Flow"
+      ]
+    },
+    "item": {
+      "source": "Google",
+      "title": "A more helpful creative agent in Google Flow",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+      "summary": "a video showing the flow launch film",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 1.0
+      }
+    }
+  },
+  {
+    "relevance": 7,
+    "usecase": 7,
+    "novelty": 7,
+    "monetizable": 3,
+    "buzz": 0.5,
+    "topic": "Claude 3D Builds",
+    "total": 55,
+    "detail": {
+      "id": 2,
+      "summary": "Anthropicが、Claudeとの対話で3Dモデルを作成・編集できる「Claude 3D Builds」のβ版を公開したという話題です。動作シミュレーションや簡易的な強度評価、3Dプリンターでの製作支援も紹介されています。",
+      "why": "CADの経験がなくても、思いついた立体物を設計して動きを確かめられる可能性があり、ものづくりの入口が変わる話題です。",
+      "usecase": "オリジナルの小物や収納用品の形を言葉で相談しながら考え、3Dプリンターで試作品を作る場面に使えそうです。実際に製作する際は、強度や安全性を自分でも確認する必要があります。",
+      "angle": "CAD未経験でも3D設計？Claudeで試作品づくり",
+      "products": [
+        "Claude 3D Builds"
+      ]
+    },
+    "item": {
+      "source": "ITmedia AI+",
+      "title": "「Claude 3D Builds」β版公開　自然言語で3D設計から動作検証まで",
+      "url": "https://monoist.itmedia.co.jp/mn/articles/2612/28/news031.html",
+      "summary": "Anthropicは、生成AI「Claude」との対話を通じて3Dモデルを生成／編集できる「Claude 3D Builds」のβ版を公開した。CADの操作経験がなくても利用でき、物理シミュレーションによる動作確認や簡易的な強度評価、3Dプリンタなどを用いた実物の製作までを支援する。",
+      "signal": null,
+      "signal_label": "",
+      "extra": {
+        "buzz": 0.5
+      }
+    }
+  }
+]
